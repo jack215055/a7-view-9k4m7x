@@ -823,6 +823,18 @@
     .rp-table th, .rp-table td { text-align: left; padding: 3px 4px; border-bottom: 1px solid #e2ebe5; white-space: nowrap; }
     .rp-table th { color: var(--ink-muted); font-weight: 600; }
     .rp-empty { font-size: 11.5px; color: var(--ink-muted); }
+
+    .badge-new {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fff3d6;
+      color: #8a5200;
+      border: 1px solid #f0cf86;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="locked">
@@ -1003,6 +1015,7 @@
         <div class="results-actions">
           <select id="sortSelect" class="sort-select" aria-label="排序方式">
             <option value="default">排序：有刊登優先＋近捷運</option>
+            <option value="new_first">排序：本週新增優先</option>
             <option value="rp_asc">排序：實價中位數（低→高）</option>
             <option value="rp_desc">排序：實價中位數（高→低）</option>
             <option value="gap_asc">排序：開價vs實價（最親民）</option>
@@ -1176,6 +1189,11 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       // Sort by user selection
       out.sort((a, b) => {
         const m = window.__a7SortMode || "default";
+        if (m === "new_first") {
+          const an = (a.c.realPrice?.isNewThisWeek || a.units.some(u => u.isNewThisWeek)) ? 1 : 0;
+          const bn = (b.c.realPrice?.isNewThisWeek || b.units.some(u => u.isNewThisWeek)) ? 1 : 0;
+          if (bn !== an) return bn - an;
+        }
         if (m === "rp_asc") return (a.c.realPrice?.median ?? 999) - (b.c.realPrice?.median ?? 999);
         if (m === "rp_desc") return (b.c.realPrice?.median ?? -1) - (a.c.realPrice?.median ?? -1);
         if (m === "gap_asc") return (a.c.realPrice?.gapPct ?? 999) - (b.c.realPrice?.gapPct ?? 999);
@@ -1420,7 +1438,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
                       <div class="unit-price">${priceStr}</div>
                       <span class="badge badge-neutral">${u.source}</span>
                     </div>
-                    <div class="unit-specs">${u.title}</div>
+                    <div class="unit-specs">${u.isNewThisWeek ? `<span class="badge-new">本週新增</span> ` : ""}${u.title}</div>
                     <div class="unit-detail">${[u.layout, u.floor, u.area ? u.area + " 坪" : ""].filter(Boolean).join("・")}</div>
                     <div class="unit-detail">${u.parkingText}${u.crawled ? `｜抓取：${u.crawled}` : ""}</div>
                     ${u.excludeRes ? `<div class="unit-detail" style="color:var(--warn-ink);">※ 疑似非住宅或需排除純住宅比較，帶看前務必確認用途</div>` : ""}
@@ -1478,7 +1496,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
               <div class="rp-panel">
                 <div class="rp-head">
                   <span>內政部實價登錄（${rp.window}・${rp.count} 筆${rp.bCount && rp.cCount ? `：買賣 ${rp.bCount}／預售 ${rp.cCount}` : rp.cCount ? "：預售" : "：買賣"}）</span>
-                  <span class="badge badge-neutral">最新成交 ${rp.latestDate}</span>
+                  <span>${rp.isNewThisWeek ? `<span class="badge-new">本週新增${rp.newCount ? ` ${rp.newCount} 筆` : ""}</span> ` : ""}<span class="badge badge-neutral">最新成交 ${rp.latestDate}</span></span>
                 </div>
                 <div class="rp-main">
                   <span>中位數 <strong>${rp.median} 萬/坪</strong></span>
