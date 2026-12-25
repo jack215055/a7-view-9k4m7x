@@ -1237,7 +1237,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         );
 
         const commKey = `comm:${c.id}`;
-        const subParts = [c.zone !== "待確認" ? `${c.zone}生活圈` : "生活圈待確認", c.address, c.info, c.age ? `屋齡 ${(String(c.age).match(/\d+/) ? c.age + " 年" : c.age)}` : ""].filter(Boolean);
+        const subParts = [c.zone !== "待確認" ? `${c.zone}生活圈` : "生活圈待確認", c.address, c.info, c.age ? `屋齡 ${String(c.age).includes("年") || !String(c.age).match(/\d+/) ? c.age : c.age + " 年"}` : ""].filter(Boolean);
 
         const unitsHtml = units.length
           ? `<div class="units-grid">${units.map(u => {
