@@ -703,7 +703,7 @@
 
   <main class="shell">
     <aside class="filters-col" aria-label="篩選條件">
-      <input type="search" id="searchInput" class="search-box" placeholder="搜尋社區名或路名（例：富宇、遠雄、文青）" aria-label="搜尋社區" />
+      <input type="text" id="searchInput" class="search-box" inputmode="text" autocomplete="off" placeholder="搜尋社區名或路名（例：富宇、遠雄、文青）" aria-label="搜尋社區" />
 
       <div class="stage-tabs" role="tablist" aria-label="建物階段">
         <button type="button" data-stage="all" class="active">全部社區</button>
@@ -1372,7 +1372,13 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
     document.querySelectorAll("[data-match-mode]").forEach(btn => {
       btn.addEventListener("click", () => { state.amenityMode = btn.dataset.matchMode; state.limit = 20; render(); });
     });
-    document.getElementById("searchInput").addEventListener("input", e => { state.query = e.target.value; state.limit = 20; render(); });
+    (() => {
+      const si = document.getElementById("searchInput");
+      let composing = false;
+      si.addEventListener("compositionstart", () => { composing = true; });
+      si.addEventListener("compositionend", e => { composing = false; state.query = e.target.value; state.limit = 20; render(); });
+      si.addEventListener("input", e => { if (composing || e.isComposing) return; state.query = e.target.value; state.limit = 20; render(); });
+    })();
     document.getElementById("priceRange").addEventListener("input", e => { state.priceMax = Number(e.target.value); state.limit = 20; render(); });
     document.getElementById("loadMoreBtn").addEventListener("click", () => { state.limit += 30; renderResults(); });
     document.getElementById("resetAllBtn").addEventListener("click", resetAll);
