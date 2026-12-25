@@ -1323,7 +1323,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (state.priceMax < 4000) pills.push({ l: `${state.priceMax.toLocaleString()} 萬內`, rm: () => { state.priceMax = 4000; render(); } });
       state.rooms.forEach(r => pills.push({ l: r === 4 ? "4 房+" : `${r} 房`, rm: () => { state.rooms = state.rooms.filter(x => x !== r); render(); } }));
       if (state.needDoubleBath) pills.push({ l: "雙衛浴以上", rm: () => { state.needDoubleBath = false; render(); } });
-      if (state.floor !== "any") pills.push({ l: `樓層：${state.floor}`, rm: () => { state.floor = "any"; render(); } });
+      if (state.floor !== "any") pills.push({ l: `樓層：${({low:"低樓層",mid:"中樓層",high:"高樓層",top:"頂樓"})[state.floor] || state.floor}`, rm: () => { state.floor = "any"; render(); } });
       if (state.baojiaMode === "exclude") pills.push({ l: "排除寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
       if (state.baojiaMode === "only") pills.push({ l: "只看寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
       state.devs.forEach(d => pills.push({ l: `建商：${d}`, rm: () => { state.devs = state.devs.filter(x => x !== d); render(); } }));
