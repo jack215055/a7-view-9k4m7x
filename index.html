@@ -1744,5 +1744,27 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (sel) sel.addEventListener("change", () => { window.__a7SortMode = sel.value; if (typeof render === "function") render(); });
     })();
   </script>
+
+  <script>
+    // Ensure external links always open even in embedded webviews (LINE / in-app browsers) that block target="_blank"
+    document.addEventListener("click", function (e) {
+      const a = e.target && e.target.closest ? e.target.closest("a.src-link, a.rev-link") : null;
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || !/^https?:\/\//i.test(href)) return;
+      const ua = navigator.userAgent || "";
+      const isEmbedded = /\b(Line|FBAN|FBAV|Instagram|MicroMessenger|wv|WebView|Electron)\b/i.test(ua);
+      if (isEmbedded) {
+        e.preventDefault();
+        window.location.href = href;
+        return;
+      }
+      e.preventDefault();
+      const win = window.open(href, "_blank", "noopener,noreferrer");
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = href;
+      }
+    });
+  </script>
 </body>
 </html>
