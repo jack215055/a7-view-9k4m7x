@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>A7 專屬找屋篩選｜羅泳畯</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #efede7;
+      --ink: #1f2421;
+      --ink-secondary: #58615b;
+      --ink-muted: #767f79;
+      --line: #dfdcd3;
+      --line-strong: #c8c4b8;
+      --accent: #1e5b53;
+      --accent-hover: #174942;
+      --accent-soft: #e8f1ef;
+      --accent-border: #b8d3ce;
+      --presale-bg: #eef2fa;
+      --presale-ink: #2c4b80;
+      --presale-border: #c5d4ec;
+      --warn-bg: #fbf4e8;
+      --warn-ink: #8a561a;
+      --warn-border: #ebd7b7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 10px rgba(31, 36, 33, 0.04);
+      --shadow-md: 0 8px 28px rgba(31, 36, 33, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin: 6px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+    }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--ink); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 110px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .shell {
+        grid-template-columns: 380px minmax(0, 1fr);
+        padding: 24px 24px 64px;
+        gap: 24px;
+      }
+      .filters-col {
+        position: sticky;
+        top: 16px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+    .stage-tabs button {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .stage-tabs button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .step-header {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .step-header:hover { background: #faf9f6; }
+    .step-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-heading { font-size: 15px; font-weight: 700; }
+    .step-meta { font-size: 12px; color: var(--ink-muted); }
+    .step-right { display: flex; align-items: center; gap: 8px; }
+    .step-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .chevron { font-size: 12px; color: var(--ink-muted); transition: transform 0.2s ease; }
+    .step-card[data-open="true"] .chevron { transform: rotate(180deg); }
+    .step-body { padding: 0 16px 15px; border-top: 1px solid #f0ede6; }
+    .step-card[data-open="false"] .step-body { display: none; }
+
+    .filter-group { margin-top: 13px; }
+    .filter-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .filter-label { font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .range-val { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .results-summary { font-size: 16px; font-weight: 700; }
+    .results-summary span { color: var(--accent); }
+    .active-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .active-pill button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+    }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius-md);
+      padding: 9px 13px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .community-list { display: flex; flex-direction: column; gap: 14px; }
+    .comm-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .comm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .comm-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .comm-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .badge-existing { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-presale { background: var(--presale-bg); color: var(--presale-ink); border: 1px solid var(--presale-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .badge-neutral { background: var(--surface-soft); color: var(--ink-secondary); border: 1px solid var(--line); }
+    .badge-hit { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .badge-dev { background: #f3f1eb; color: #3d4440; border: 1px solid #d9d5ca; }
+    .badge-baojia { background: #fbf4e8; color: #8a561a; border: 1px solid #e6d1ae; }
+    .dev-chip-scroll { max-height: 185px; overflow-y: auto; padding-right: 2px; }
+
+
+    .meta-note {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: #faf9f6;
+      border: 1px solid #edeae2;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+
+    .units-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 680px) {
+      .units-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .unit-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      background: #fcfcfa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .unit-price { font-size: 19px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .unit-price small { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .unit-specs { margin-top: 5px; font-size: 12.5px; font-weight: 600; }
+    .unit-detail { margin-top: 3px; font-size: 11.5px; color: var(--ink-secondary); }
+    .unit-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--line);
+    }
+    .fav-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fav-btn.saved { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .src-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      cursor: pointer;
+    }
+    .src-link:hover { background: #d8e9e5; }
+    .link-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .copy-mini-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-mini-btn:hover { background: var(--surface-soft); color: var(--ink); }
+
+    .load-more-wrap { text-align: center; margin-top: 18px; }
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 100px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+    }
+    @media (min-width: 960px) { .mobile-bar { display: none; } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,24,22,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 13.5px; }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #faf9f6;
+    }
+    .saved-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    textarea.copy-box {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 12.5px;
+      background: #faf9f6;
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    /* Client Passcode Gate */
+    body.locked { overflow: hidden; }
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #f0f4f2 0%, #eae8e1 100%);
+    }
+    .gate-overlay.hidden { display: none; }
+    .gate-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 24px 26px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(31, 36, 33, 0.1);
+    }
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .gate-card h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--ink);
+    }
+    .gate-card p {
+      margin: 8px 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .gate-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .gate-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+    }
+    .gate-error {
+      min-height: 20px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #a63a2b;
+    }
+    .gate-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body class="locked">
+  <div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <form class="gate-card" id="gateForm" autocomplete="off">
+      <div class="gate-badge">專屬分享・僅供受邀客戶檢視</div>
+      <h2 id="gateTitle">A7 商圈找屋篩選</h2>
+      <p>請輸入羅泳畯提供的通關密碼以進入頁面</p>
+      <input
+        type="password"
+        inputmode="numeric"
+        id="gateInput"
+        class="gate-input"
+        placeholder="請輸入密碼"
+        aria-label="通關密碼"
+        required
+      />
+      <button type="submit" class="btn btn-primary gate-btn">進入查看</button>
+      <div class="gate-error" id="gateError" aria-live="polite"></div>
+      <div class="gate-foot">永慶不動產｜樹林溪洲加盟店・羅泳畯 0968-294-168</div>
+    </form>
+  </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>桃園龜山・機捷 A7 體育大學站生活圈</div>
+        <h1>A7 商圈找屋篩選（92 社區・含成屋與預售）</h1>
+        <p class="hero-sub">為您整理 A7 體育大學站周邊 92 個成屋與預售社區。先挑喜歡的公設與步行距離，再用預算、格局與建商條件快速收斂。</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn" id="shareBtn">複製篩選連結</button>
+        <button type="button" class="btn btn-primary" id="openFavBtn">詢問清單 (<span id="favCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="filters-col" aria-label="篩選條件">
+      <input type="search" id="searchInput" class="search-box" placeholder="搜尋社區名或路名（例：富宇、遠雄、文青）" aria-label="搜尋社區" />
+
+      <div class="stage-tabs" role="tablist" aria-label="建物階段">
+        <button type="button" data-stage="all" class="active">全部社區</button>
+        <button type="button" data-stage="existing">成屋／中古</button>
+        <button type="button" data-stage="presale">預售／興建</button>
+      </div>
+
+      <section class="step-card" data-open="true">
+        <button type="button" class="step-header" aria-expanded="true">
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <div class="step-heading">挑社區公設</div>
+              <div class="step-meta">89 個社區具真實公設標籤</div>
+            </div>
+          </div>
+          <div class="step-right">
+            <span class="step-count" id="step1Count" hidden>0</span>
+            <span class="chevron">▾</span>
+          </div>
+        </button>
+        <div class="step-body">
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">比對方式</span>
+              <div class="seg">
+                <button type="button" data-match-mode="any" class="active">有任一即可</button>
+                <button type="button" data-match-mode="all">全部必備</button>
+              </div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="chip-wrap" id="amenityChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card" data-open="true">
+        <button type="button" class="step-header" aria-expanded="true">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <div class="step-heading">交通與生活機能</div>
+              <div class="step-meta">生活圈與距捷運／學校參考</div>
+            </div>
+          </div>
+          <div class="step-right">
+            <span class="step-count" id="step2Count" hidden>0</span>
+            <span class="chevron">▾</span>
+          </div>
+        </button>
+        <div class="step-body">
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">A7 五大生活圈</span></div>
+            <div class="chip-wrap" id="zoneChips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">走路到機捷 A7 站（實際人行路線）</span></div>
+            <div class="chip-wrap" id="metroChips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">距學區國小（直線距離參考）</span></div>
+            <div class="chip-wrap" id="schoolChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card" data-open="true">
+        <button type="button" class="step-header" aria-expanded="true">
+          <div class="step-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <div class="step-heading">一般房地條件</div>
+              <div class="step-meta">篩選 89 筆在售刊登樣本</div>
+            </div>
+          </div>
+          <div class="step-right">
+            <span class="step-count" id="step3Count" hidden>0</span>
+            <span class="chevron">▾</span>
+          </div>
+        </button>
+        <div class="step-body">
+          <div class="filter-group">
+            <div class="chip-wrap" id="onlyListedWrap"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">總價上限（萬元）</span>
+              <span class="range-val" id="priceLabel">不限</span>
+            </div>
+            <input type="range" id="priceRange" min="1000" max="4000" step="100" value="4000" aria-label="總價上限" />
+            <div class="chip-wrap" id="priceQuickChips" style="margin-top:7px;"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">房數</span></div>
+            <div class="chip-wrap" id="roomChips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">衛浴與樓層</span></div>
+            <div class="chip-wrap" id="bathFloorChips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">社區法定用途</span></div>
+            <div class="chip-wrap" id="usageChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card" data-open="true">
+        <button type="button" class="step-header" aria-expanded="true">
+          <div class="step-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <div class="step-heading">挑建商</div>
+              <div class="step-meta">寶佳機構旗下已明確註明</div>
+            </div>
+          </div>
+          <div class="step-right">
+            <span class="step-count" id="step4Count" hidden>0</span>
+            <span class="chevron">▾</span>
+          </div>
+        </button>
+        <div class="step-body">
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">寶佳機構快篩</span></div>
+            <div class="chip-wrap" id="baojiaChips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label-row"><span class="filter-label">指定建商（可多選）</span></div>
+            <div class="chip-wrap dev-chip-scroll" id="devChips"></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section id="resultsAnchor" aria-label="篩選結果">
+      <div class="results-top">
+        <div class="results-summary" id="resultsSummary">載入中…</div>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">清除全部條件</button>
+      </div>
+      <div class="active-bar" id="activeBar" hidden></div>
+      <div class="notice">
+        <strong>資料範圍與誠實揭露：</strong>本頁為 A7 生活圈精選整理（共 92 個成屋與預售社區、89 筆參考刊登樣本），並非全區即時庫存。距 A7 捷運站已改為實際人行道路路線距離（81 個社區由 OpenStreetMap 人行路線計算，富御捷境採 Google Maps 實測 626m／約 9 分；「遠雄新未來」座標待複核，暫不列步行距離，另 10 個待補座標）；實際步行路線、公設開放現況、法定用途與最新可帶看狀態均須帶看前再次確認。寶佳機構旗下建商註記依公開市場與集團字輩資料整理（含皇普建設等關聯企業），仍以最新公司登記與實際興建資訊為準。
+      </div>
+      <div class="community-list" id="communityList"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" hidden>
+        <button type="button" class="btn" id="loadMoreBtn">顯示更多社區</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>永慶不動產｜樹林溪洲加盟店・明慶不動產有限公司（北府地籍字第0910692409號）</div>
+    <div>執行經理 羅泳畯 0968-294-168｜經紀人：蕭寶華（91）北市經證字第00417號</div>
+    <div>※ 資料來源：公開社區資料、實務整理與政府公開資訊；最新價格、在架與可帶看狀態請聯繫羅泳畯確認。</div>
+  </footer>
+
+  <div class="mobile-bar">
+    <div style="font-size:13px;font-weight:700;" id="mobileSummary">0 社區</div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn btn-sm" id="mobileFavBtn">詢問 (<span id="mobileFavCount">0</span>)</button>
+      <a href="#resultsAnchor" class="btn btn-primary btn-sm">看結果</a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="favModalTitle">已加入詢問清單</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeFavBtn">✕</button>
+      </div>
+      <div class="modal-body" id="favModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="copyInquiryBtn">複製詢問文字</button>
+        <a class="btn btn-primary" href="tel:0968294168">電話聯繫泳畯</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const AMENITY_OPTIONS = [{"id": "lobby", "label": "接待大廳"}, {"id": "parcel", "label": "信箱／包裹室"}, {"id": "gym", "label": "健身房"}, {"id": "lounge", "label": "交誼廳"}, {"id": "garden", "label": "中庭花園"}, {"id": "sky_garden", "label": "空中花園"}, {"id": "reading", "label": "閱覽室／家教室"}, {"id": "kids", "label": "兒童／親子空間"}, {"id": "yoga", "label": "瑜伽教室"}, {"id": "pool", "label": "游泳池"}, {"id": "kitchen", "label": "廚藝教室"}, {"id": "cinema", "label": "視聽室／影音"}, {"id": "ktv", "label": "KTV"}, {"id": "meeting", "label": "會議室"}, {"id": "sports", "label": "桌球／撞球室"}, {"id": "spa", "label": "SPA／三溫暖"}, {"id": "dry", "label": "曬被區"}];
+    const AMENITY_MAP = Object.fromEntries(AMENITY_OPTIONS.map(x => [x.id, x.label]));
+    const ZONES = ["文青國小", "中心商業區", "樂善國小", "體育大學", "郵政物流"];
+    const COMMUNITIES = [{"id":"a7-01","name":"富宇天匯","zone":"體育大學","address":"桃園市龜山區文青二路188號","info":"270戶・公設比34.45%","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設股份有限公司","age":"3","commonArea":"34.45%","floors":"地上15層、地下4層（使照）","usePlan":"住宅","usageGroup":"residential","a7m":597,"wqm":794,"lsm":1698,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 848 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","健身房","親子遊戲區","瑜伽教室","信箱區","曬被區","兒童遊戲區","多功能教室","多媒體影音室"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","yoga","cinema","meeting","dry"],"sourceUrl":"https://market.591.com.tw/102089/overview","observedAt":"2026-12-20","units":[{"id":"a7-01-public-1","title":"富宇天匯三房車","priceWan":2188.0,"area":46.1,"layout":"3房1廳2衛","rooms":3,"baths":2.0,"floor":"10/14樓","floorTypes":["mid"],"parking":"any","parkingText":"含車位9.94坪","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21380967.html","crawled":"約2週前","excludeRes":false,"note":"來源刊登有效期至2027-02-04；是否仍可帶看須向刊登方確認。"}],"devBrand":"富宇建設","isBaojia":false,"walkM":848,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03862315533377%2C121.3906058457805&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-02","name":"櫻花澍","zone":"體育大學","address":"桃園市龜山區文青二路110號","info":"108戶・公設比32.01%","stage":"existing","stageLabel":"成屋／已領使照","developer":"櫻花建設股份有限公司","age":"4","commonArea":"32%","floors":"地上14層、地下4層（使照）","usePlan":"H2集合住宅、G3一般零售業","usageGroup":"residential","a7m":427,"wqm":827,"lsm":1611,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 639 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房"],"amenityTags":["lobby","gym","lounge","garden","reading"],"sourceUrl":"https://market.591.com.tw/103860/overview","observedAt":"2026-12-20","units":[{"id":"a7-02-public-1","title":"櫻花澍兩房車","priceWan":1646.0,"area":36.79,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"4/14樓","floorTypes":["low"],"parking":"flat","parkingText":"刊登標示平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/52970/sell","crawled":"約1天前","excludeRes":false,"note":"來源為社區清單；同條件有重複刊登，只摘一筆代表。"}],"devBrand":"櫻花建設（寶佳機構）","isBaojia":true,"walkM":639,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03863010072276%2C121.388534145048&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-03","name":"和煦隆陞","zone":"體育大學","address":"桃園市龜山區文青二路6號","info":"22戶・公設比27.19%","stage":"existing","stageLabel":"成屋／已領使照","developer":"隆陞建設有限公司","age":"4","commonArea":"32.7%","floors":"地上8層、地下2層（使照）","usePlan":"集合住宅、日常用品零售業、事務所、短期補習班","usageGroup":"residential","a7m":260,"wqm":702,"lsm":1425,"walkMin":5,"walkNote":"人行路線距 A7 出口 1 約 412 公尺（依 80 公尺/分估算約 5 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳"],"amenityTags":["lobby"],"sourceUrl":"https://market.591.com.tw/104829/overview","observedAt":"2026-12-20","units":[{"id":"a7-03-public-1","title":"和煦隆陞毛坯戶","priceWan":1680.0,"area":42.14,"layout":"未隔間1廳1衛","rooms":null,"baths":1.0,"floor":"3/8樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面，6.96坪","source":"樂屋網","url":"https://community.rakuya.com.tw/55954/sell/info?ehid=057c6629482014f&from=communitySearchSell","crawled":"查閱當日","excludeRes":false,"note":"刊登日期2025-02-10；房數未提供。未配對文青二路8號歧義成交。"}],"devBrand":"隆陞建設","isBaojia":false,"walkM":412,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04013550175227%2C121.3877050531685&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-04","name":"遠雄新未來","zone":"體育大學","address":"桃園市龜山區文化一路531號","info":"824戶・公設比33.89%","stage":"existing","stageLabel":"成屋／已領使照","developer":"遠雄建設事業股份有限公司","age":"","commonArea":"33%","floors":"地上28層、地下5層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":2883,"wqm":2920,"lsm":1841,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","中庭花園","閱覽室","健身房","親子遊戲區","兒童遊戲區","瑜伽教室"],"amenityTags":["lobby","gym","garden","reading","kids","yoga"],"sourceUrl":"https://newhouse.591.com.tw/113056/detail","observedAt":"2026-12-20","units":[{"id":"a7-04-public-1","title":"遠雄新未來一棟頂樓兩房","priceWan":1688.0,"area":26.37,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"28/28樓","floorTypes":["top","high"],"parking":"any","parkingText":"來源未列車位","source":"信義房屋","url":"https://www.sinyi.com.tw/buy/house/9580ZT?breadcrumb=list","crawled":"約3週前","excludeRes":false,"note":"信義9580ZT；未取得完整戶號，非同戶成本追蹤。"},{"id":"a7-04-public-2","title":"遠雄新未來三房雙車","priceWan":3285.0,"area":70.13,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"15/28樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面雙車位","source":"樂屋網","url":"https://www.rakuya.com.tw/sell_item/info?ehid=0cee2436278106a&from=item&from_id=keyword-tag","crawled":"約6天前","excludeRes":false,"note":"刊登日期2026-12-02。"}],"devBrand":"遠雄建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":"原座標疑似誤植（距 A7 約 2.9 公里），待人工重核"},{"id":"a7-05","name":"竹城明治","zone":"體育大學","address":"桃園市龜山區文青路342號","info":"173戶・公設比31.92%","stage":"existing","stageLabel":"成屋／已領使照","developer":"竹城建設股份有限公司","age":"6","commonArea":"32%","floors":"地上13層、地下3層（使照）","usePlan":"一般零售業.集合住宅","usageGroup":"residential","a7m":596,"wqm":710,"lsm":1644,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 760 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","健身房","親子遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","garden","kids"],"sourceUrl":"https://market.591.com.tw/50369/overview","observedAt":"2026-12-20","units":[{"id":"a7-05-public-1","title":"竹城明治頂樓四房車","priceWan":2050.0,"area":52.48,"layout":"4房","rooms":4,"baths":null,"floor":"13樓","floorTypes":[],"parking":"any","parkingText":"刊登標示車位","source":"5168實價登錄比價王","url":"https://community.houseprice.tw/building/77737","crawled":"約1天前","excludeRes":false,"note":"來源為社區清單，樓高與車位拆價未列。"}],"devBrand":"竹城機構","isBaojia":false,"walkM":760,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03937204581964%2C121.390980923934&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-06","name":"竹城宇治","zone":"體育大學","address":"桃園市龜山區文青路378號","info":"109戶・公設比31.52%","stage":"existing","stageLabel":"成屋／已領使照","developer":"竹城機構-仲城建設股份有限公司","age":"7","commonArea":"31.5%","floors":"地上13層、地下3層（使照）","usePlan":"一般零售業、集合住宅","usageGroup":"residential","a7m":693,"wqm":743,"lsm":1714,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 869 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","閱覽室","健身房","桌球室","信箱區"],"amenityTags":["lobby","parcel","gym","garden","reading","sports"],"sourceUrl":"https://market.591.com.tw/35921/overview","observedAt":"2026-12-20","units":[{"id":"a7-06-public-1","title":"竹城宇治三房","priceWan":1628.0,"area":39.38,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"3/12樓","floorTypes":["low"],"parking":"unknown","parkingText":"未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/43370/sell","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單；相同坪數樓層另有1698萬刊登，不當成另一戶。"},{"id":"a7-06-public-2","title":"竹城宇治三房車","priceWan":1988.0,"area":50.3,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"8/12樓","floorTypes":["mid"],"parking":"any","parkingText":"刊登車位資訊待核實","source":"樂屋網","url":"https://community.rakuya.com.tw/43370/sell?from=communityInfo","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單。"}],"devBrand":"竹城機構","isBaojia":false,"walkM":869,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03914119365172%2C121.391908033929&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-07","name":"遠雄文青","zone":"體育大學","address":"桃園市龜山區文青路171號","info":"1331戶・公設比29.72%","stage":"existing","stageLabel":"成屋／已領使照","developer":"遠雄建設事業股份有限公司","age":"10","commonArea":"29%","floors":"地上23層、地下3層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":236,"wqm":707,"lsm":1410,"walkMin":5,"walkNote":"人行路線距 A7 出口 1 約 388 公尺（依 80 公尺/分估算約 5 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","視聽室","健身房","桌球室","親子遊戲區","KTV","信箱區","曬被區","兒童遊戲區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","cinema","ktv","meeting","sports","dry"],"sourceUrl":"https://market.591.com.tw/8140/overview","observedAt":"2026-12-20","units":[{"id":"a7-07-public-1","title":"遠雄文青兩房車","priceWan":1780.0,"area":45.1,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"19/23樓","floorTypes":["high"],"parking":"flat","parkingText":"刊登標示平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/29581/sell","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單，只摘選取刊登，非完整待售庫存。"},{"id":"a7-07-public-2","title":"遠雄文青三房車","priceWan":2268.0,"area":59.06,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"11/20樓","floorTypes":["mid"],"parking":"flat","parkingText":"刊登標示平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/29581/sell","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單；同條件多位刊登，不視為多戶。"}],"devBrand":"遠雄建設","isBaojia":false,"walkM":388,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04019342410585%2C121.3874677655078&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-08","name":"麗寶快樂家","zone":"體育大學","address":"桃園市龜山區文青路335號","info":"920戶・公設比28.33%","stage":"existing","stageLabel":"成屋／已領使照","developer":"麗寶建設股份有限公司","age":"11","commonArea":"26.7~29.9%","floors":"地上24層、地下3層（使照）","usePlan":"集合住宅、店舖","usageGroup":"residential","a7m":605,"wqm":723,"lsm":1657,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 778 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["游泳池","兒童池","健身房","閱覽室","視聽室","桌球室","撞球室","瑜伽教室","兒童遊戲區"],"amenityTags":["gym","reading","kids","yoga","pool","cinema","sports"],"sourceUrl":"https://market.591.com.tw/8252/overview","observedAt":"2026-12-20","units":[{"id":"a7-08-public-1","title":"麗寶快樂家四房雙車","priceWan":2488.0,"area":64.46,"layout":"4房2廳2衛","rooms":4,"baths":2.0,"floor":"21/23樓","floorTypes":["high"],"parking":"flat","parkingText":"連號坡道平面雙車位，20.42坪","source":"樂屋網","url":"https://community.rakuya.com.tw/43368/sell/info?ehid=0afc10366231942&from=communitySearchSell","crawled":"查閱當日","excludeRes":false,"note":""}],"devBrand":"麗寶建設","isBaojia":false,"walkM":778,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03925527845759%2C121.3910229924683&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-09","name":"名軒快樂家","zone":"體育大學","address":"桃園市龜山區文學路221號","info":"532戶・公設比29.34%","stage":"existing","stageLabel":"成屋／已領使照","developer":"名軒開發股份有限公司","age":"11","commonArea":"30%","floors":"地上24層、地下3層（使照）","usePlan":"店鋪,集合住宅","usageGroup":"residential","a7m":384,"wqm":540,"lsm":1388,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 792 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","閱覽室","視聽室","健身房","桌球室","親子遊戲區","KTV","俱樂部","瑜伽教室","兒童遊戲區"],"amenityTags":["lobby","gym","lounge","garden","reading","kids","yoga","cinema","ktv","meeting","sports"],"sourceUrl":"https://market.591.com.tw/8142/overview","observedAt":"2026-12-20","units":[{"id":"a7-09-public-1","title":"名軒快樂家四房車","priceWan":2250.0,"area":57.52,"layout":"4房2廳2衛","rooms":4,"baths":2.0,"floor":"樓層未提供","floorTypes":[],"parking":"unknown","parkingText":"刊登案名標示平車","source":"好房網","url":"https://buy.housefun.com.tw/buy/building/36547","crawled":"約2個月前","excludeRes":false,"note":"較舊索引；來源為社區清單，開價與在架狀態須重新確認。"}],"devBrand":"名軒開發（麗寶體系）","isBaojia":false,"walkM":792,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04112897307835%2C121.3892442190935&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-10","name":"皇翔歡喜城","zone":"體育大學","address":"桃園市龜山區文青二路1號","info":"1840戶・公設比29.94%","stage":"existing","stageLabel":"成屋／已領使照","developer":"皇翔建設","age":"","commonArea":"29.94%","floors":"地上21層、地下3層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":319,"wqm":761,"lsm":1502,"walkMin":6,"walkNote":"人行路線距 A7 出口 1 約 501 公尺（依 80 公尺/分估算約 6 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","閱覽室","健身房"],"amenityTags":["lobby","gym","lounge","garden","reading","meeting"],"sourceUrl":"https://market.591.com.tw/8139/qaDetail?questionId=2","observedAt":"2026-12-20","units":[{"id":"a7-10-public-1","title":"皇翔歡喜城四房車","priceWan":1998.0,"area":58.51,"layout":"4房2廳2衛","rooms":4,"baths":2.0,"floor":"19/19樓","floorTypes":["top","high"],"parking":"flat","parkingText":"坡道平面，9.535坪","source":"樂屋網","url":"https://community.rakuya.com.tw/19340/sell/info?ehid=0ae0b6366572119&from=communityInfoSell","crawled":"查閱當日","excludeRes":false,"note":"刊登日期2026-12-19。"}],"devBrand":"皇翔建設","isBaojia":false,"walkM":501,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03946399260484%2C121.3879128124225&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-11","name":"鴻築金捷市","zone":"文青國小","address":"桃園市龜山區樂善二路181號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻築建設股份有限公司","age":"5","commonArea":"31.9%","floors":"地上28層、地下6層（使照）","usePlan":"日用品零售業兼一般零售業.集合住宅","usageGroup":"residential","a7m":596,"wqm":535,"lsm":681,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 611 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","閱覽室","視聽室","健身房","KTV","瑜伽教室","宴會廳"],"amenityTags":["lobby","gym","lounge","garden","sky_garden","reading","yoga","cinema","ktv"],"sourceUrl":"https://market.591.com.tw/35811/overview","observedAt":"2026-12-20","units":[{"id":"a7-11-public-1","title":"金捷市高樓兩房車","priceWan":1388.0,"area":34.42,"layout":"2房","rooms":2,"baths":null,"floor":"20樓","floorTypes":[],"parking":"any","parkingText":"刊登標示車位","source":"5168實價登錄比價王","url":"https://community.houseprice.tw/building/80447","crawled":"約1週前","excludeRes":false,"note":"來源為社區清單；總樓高未列。"},{"id":"a7-11-public-2","title":"金捷市兩房車","priceWan":1588.0,"area":40.5,"layout":"2房","rooms":2,"baths":null,"floor":"17樓","floorTypes":[],"parking":"any","parkingText":"刊登標示車位","source":"5168實價登錄比價王","url":"https://community.houseprice.tw/building/80447","crawled":"約1週前","excludeRes":false,"note":"來源為社區清單；房數依刊登，不將可改三房當成現況。"}],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":611,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.046602473792%2C121.3856455138484&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-12","name":"鴻築捷市達","zone":"文青國小","address":"桃園市龜山區文學路1號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"鴻築建設股份有限公司","age":"1年","commonArea":"32%","floors":"地上29層、地下6層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業.餐飲服務業","usageGroup":"residential","a7m":133,"wqm":755,"lsm":1127,"walkMin":2,"walkNote":"人行路線距 A7 出口 1 約 148 公尺（依 80 公尺/分估算約 2 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","閱覽室","健身房","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","reading"],"sourceUrl":"https://market.591.com.tw/102836/overview","observedAt":"2026-12-20","units":[{"id":"a7-12-public-1","title":"捷市達兩房車","priceWan":1488.0,"area":33.74,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"11/27樓","floorTypes":["mid"],"parking":"any","parkingText":"含車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21271971.html","crawled":"約2週前","excludeRes":true,"note":"刊登有效期至2027-01-16；住宅或事務所用途仍以本戶使照與謄本核實。"},{"id":"a7-12-public-2","title":"捷市達兩房兩衛車","priceWan":1688.0,"area":34.54,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"13/27樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面","source":"樂屋網","url":"https://community.rakuya.com.tw/52969/sell/info?ehid=0fc7d4350400339&from=communitySearchSell","crawled":"查閱當日","excludeRes":false,"note":"來源法定用途為見使用執照；不可由雙套房案名推定合法用途。"}],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":148,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04212983143539%2C121.3845370914009&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-13","name":"竹城甲子園","zone":"文青國小","address":"桃園市龜山區文化一路196號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"竹城建設股份有限公司","age":"4","commonArea":"32.5%","floors":"地上24層、地下4層（使照）","usePlan":"一般零售業,事務所及工商服務業,集合住宅","usageGroup":"residential","a7m":836,"wqm":694,"lsm":431,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 882 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","游泳池","健身房","親子遊戲區","SPA","瑜伽教室","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","yoga","pool","spa"],"sourceUrl":"https://market.591.com.tw/101413/overview","observedAt":"2026-12-20","units":[{"id":"a7-13-public-1","title":"竹城甲子園高樓兩房","priceWan":1320.0,"area":28.04,"layout":"2房1廳1衛","rooms":2,"baths":1.0,"floor":"15/24樓","floorTypes":["high"],"parking":"unknown","parkingText":"未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/43353/sell?from=communityInfo","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單；選取住宅刊登，未納店面比較。"},{"id":"a7-13-public-2","title":"竹城甲子園三房車","priceWan":2388.0,"area":47.1,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"19/24樓","floorTypes":["high"],"parking":"flat","parkingText":"刊登標示平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/43353/sell?from=communityInfo","crawled":"約2天前","excludeRes":false,"note":"來源為社區清單。"}],"devBrand":"竹城機構","isBaojia":false,"walkM":882,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0487433597553%2C121.3848249487536&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-14","name":"市中欣","zone":"文青國小","address":"桃園市龜山區樂善一路269號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"詠勝開發有限公司","age":"3","commonArea":"33%","floors":"地上22層、地下5層（使照）","usePlan":"G3一般零售業、G2事務所及工商服務業、H2集合住宅","usageGroup":"residential","a7m":501,"wqm":358,"lsm":880,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 632 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","健身房","親子遊戲區","信箱區","曬被區","餐飲服務區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","meeting","dry"],"sourceUrl":"https://market.591.com.tw/101666/overview","observedAt":"2026-12-20","units":[{"id":"a7-14-public-1","title":"市中欣三房平車露臺","priceWan":1688.0,"area":44.62,"layout":"3房1廳1衛","rooms":3,"baths":1.0,"floor":"4/22樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面","source":"住商不動產","url":"https://www.hbhousing.com.tw/buyhouse/community/Ldd8110883a2ef9","crawled":"約3天前","excludeRes":false,"note":"住商TS146121；另一轉載頁建坪36.64與44.62不同，坪數有衝突，本頁不產生相近坪數比價。"}],"devBrand":"詠勝開發／生美","isBaojia":false,"walkM":632,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0454031199149%2C121.387341576726&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-15","name":"富宇哈佛苑","zone":"文青國小","address":"桃園市龜山區文桃路419號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設股份有限公司","age":"2年","commonArea":"33.5%","floors":"地上24層、地下4層（使照）","usePlan":"一般零售業,集合住宅","usageGroup":"residential","a7m":739,"wqm":45,"lsm":1038,"walkMin":12,"walkNote":"人行路線距 A7 出口 1 約 981 公尺（依 80 公尺/分估算約 12 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","健身房","親子遊戲區","KTV","信箱區","曬被區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","ktv","dry"],"sourceUrl":"https://market.591.com.tw/102088/overview","observedAt":"2026-12-20","units":[{"id":"a7-15-public-1","title":"富宇哈佛苑兩房車","priceWan":1736.0,"area":36.22,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"15/24樓","floorTypes":["high"],"parking":"flat","parkingText":"刊登標示平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/49567/sell/info?ehid=083720366423586&from=communityInfo","crawled":"查閱當日","excludeRes":false,"note":""},{"id":"a7-15-public-2","title":"富宇哈佛苑兩房","priceWan":1280.0,"area":22.18,"layout":"2房1廳1衛","rooms":2,"baths":1.0,"floor":"3/24樓","floorTypes":["low"],"parking":"unknown","parkingText":"未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/49567/sell/info?ehid=0307ac365713816&from=communityInfo","crawled":"查閱當日","excludeRes":false,"note":""}],"devBrand":"富宇建設","isBaojia":false,"walkM":981,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04602218650544%2C121.3905356295906&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-16","name":"頤昌豐岳","zone":"文青國小","address":"桃園市龜山區牛角坡路115號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"頤昌建設","age":"4","commonArea":"32.00%~32.50%","floors":"地上15層、地下4層（使照）","usePlan":"H2集合住宅、G3店鋪","usageGroup":"residential","a7m":535,"wqm":214,"lsm":1037,"walkMin":9,"walkNote":"人行路線距 A7 出口 1 約 729 公尺（依 80 公尺/分估算約 9 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["多媒體視聽室","廚藝教室","健身房","兒童遊戲室","家教室"],"amenityTags":["gym","reading","kids","kitchen","cinema"],"sourceUrl":"https://www.sinyi.com.tw/communitylist/communityinfo/0028667","observedAt":"2026-12-20","units":[{"id":"a7-16-public-1","title":"頤昌豐岳兩房車","priceWan":1688.0,"area":37.64,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"7/15樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面，8.74坪","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/20789511.html","crawled":"約1個月前","excludeRes":false,"note":"刊登有效期至2026-12-23；刊登較久，帶看前需確認。"}],"devBrand":"頤昌建設","isBaojia":false,"walkM":729,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04476192468678%2C121.3890584630142&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-17","name":"遠雄新未來2","zone":"文青國小","address":"桃園市龜山區文吉路28號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"遠雄建設事業股份有限公司","age":"4","commonArea":"33%","floors":"地上22層、地下4層（使照）","usePlan":"店舖、集合住宅","usageGroup":"residential","a7m":830,"wqm":87,"lsm":1088,"walkMin":13,"walkNote":"人行路線距 A7 出口 1 約 1,078 公尺（依 80 公尺/分估算約 13 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["健身房","瑜伽教室","兒童遊戲區","閱覽室","交誼閱覽廳","才藝教室","戶外烤肉區","游泳池"],"amenityTags":["gym","lounge","reading","kids","yoga","pool"],"sourceUrl":"https://market.591.com.tw/101309/overview","observedAt":"2026-12-20","units":[{"id":"a7-17-listing-1","title":"遠雄新未來2｜二房車","priceWan":2388.0,"area":48.83,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"2/22樓","floorTypes":["low"],"parking":"any","parkingText":"有車位，來源列車位價200萬元","source":"永義房屋","url":"https://buy.yungching.com.tw/house/6418846","crawled":"3 weeks ago","excludeRes":false,"note":"來源上方原開價2598萬元，採頁面現列2388萬元。"},{"id":"a7-17-listing-2","title":"遠雄新未來2｜三房車","priceWan":2388.0,"area":49.94,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"3/22樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面固定車位；面積8.266坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7402365","crawled":"last month","excludeRes":false,"note":"來源列車位價200萬元。"}],"devBrand":"遠雄建設","isBaojia":false,"walkM":1078,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0463407850839%2C121.3914498237967&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-18","name":"遠雄新未來3","zone":"文青國小","address":"桃園市龜山區文工一路27號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"遠雄建設事業股份有限公司","age":"2年","commonArea":"33.27%","floors":"地上22層、地下5層（使照）","usePlan":"G3:一般零售業、H2:集合住宅","usageGroup":"residential","a7m":877,"wqm":160,"lsm":1197,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,172 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","會議室","閱覽室","游泳池","健身房","廚藝教室","兒童遊戲區"],"amenityTags":["lobby","gym","garden","reading","kids","pool","kitchen","meeting"],"sourceUrl":"https://market.591.com.tw/50427/overview","observedAt":"2026-12-20","units":[{"id":"a7-18-listing-1","title":"遠雄新未來3｜二房兩衛平車","priceWan":2188.0,"area":49.9,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"8/22樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面固定車位；面積7.968坪","source":"永慶不動產","url":"https://buy.yungching.com.tw/house/7260848","crawled":"4 weeks ago","excludeRes":false,"note":"來源列車位價200萬元；同樓同坪另有重複刊登。"},{"id":"a7-18-listing-2","title":"遠雄新未來3｜露臺三房車","priceWan":2658.0,"area":54.85,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"2/19樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面固定車位；面積7.968坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7612025","crawled":"3 weeks ago","excludeRes":false,"note":"來源列車位價210萬元。"}],"devBrand":"遠雄建設","isBaojia":false,"walkM":1172,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04591582249187%2C121.3924550022162&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-19","name":"和洲金剛","zone":"文青國小","address":"桃園市龜山區文吉路115號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和洲建設股份有限公司","age":"3","commonArea":"32%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、日用品零售業、日用品零售業兼一般零售業","usageGroup":"residential","a7m":863,"wqm":206,"lsm":1274,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,266 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","健身房","信箱區","兒童遊戲區"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids"],"sourceUrl":"https://market.591.com.tw/102736/overview","observedAt":"2026-12-20","units":[{"id":"a7-19-listing-1","title":"和洲金剛｜三房平車","priceWan":2188.0,"area":47.34,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"4/15樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面式","source":"樂屋網／永慶不動產刊登","url":"https://community.rakuya.com.tw/52968/sell/info?ehid=091cd334491041c&from=communityInfo&func=ListComtyRecom","crawled":"2 weeks ago","excludeRes":false,"note":"刊登日期2026-06-21；詳細物件頁明示社區和洲金剛及桃園市龜山區文吉路。"}],"devBrand":"和洲建設（寶佳機構）","isBaojia":true,"walkM":1266,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04518705767629%2C121.3928119209092&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-20","name":"君邑丘比特","zone":"文青國小","address":"桃園市龜山區文吉路116號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"君悅建設有限公司","age":"3","commonArea":"32.46~33.79%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、日用品零售業","usageGroup":"residential","a7m":885,"wqm":229,"lsm":1294,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,291 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","羽球室","圖書室"],"amenityTags":["lobby","lounge","garden","meeting"],"sourceUrl":"https://market.591.com.tw/102395/overview","observedAt":"2026-12-20","units":[{"id":"a7-20-listing-1","title":"君邑丘比特｜露臺三房車","priceWan":2888.0,"area":52.7,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"1/15樓","floorTypes":["low"],"parking":"any","parkingText":"有車位，來源列車位價250萬元","source":"永慶不動產","url":"https://buy.yungching.com.tw/house/7503299","crawled":"2 weeks ago","excludeRes":false,"note":""}],"devBrand":"君邑／君悅建設","isBaojia":false,"walkM":1291,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04519506603982%2C121.3930560589437&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-21","name":"頤昌璞岳","zone":"文青國小","address":"桃園市龜山區文桃路476巷20號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"頤昌建設股份有限公司","age":"3","commonArea":"32.1%","floors":"地上14層、地下4層（使照）","usePlan":"G3日用品零售業、H2集合住宅","usageGroup":"residential","a7m":1033,"wqm":292,"lsm":1119,"walkMin":18,"walkNote":"人行路線距 A7 出口 1 約 1,402 公尺（依 80 公尺/分估算約 18 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","會議室","健身房","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","meeting"],"sourceUrl":"https://market.591.com.tw/104229/overview","observedAt":"2026-12-20","units":[{"id":"a7-21-listing-1","title":"頤昌璞岳｜三改二房車","priceWan":1868.0,"area":45.69,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"9/14樓","floorTypes":["mid"],"parking":"flat","parkingText":"平面車位","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7642385","crawled":"yesterday","excludeRes":false,"note":"來源列車位價200萬元。"}],"devBrand":"頤昌建設","isBaojia":false,"walkM":1402,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04775298574751%2C121.3927544406757&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-22","name":"合謙學","zone":"文青國小","address":"桃園市龜山區牛角坡路177號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"合謙建設股份有限公司","age":"3","commonArea":"32.5%","floors":"地上14層、地下4層（使照）","usePlan":"H2:集合住宅","usageGroup":"residential","a7m":459,"wqm":298,"lsm":1017,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 630 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","閱覽室","健身房","信箱區","曬被區","兒童遊戲區","休憩區","開放式公園步道"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","dry"],"sourceUrl":"https://market.591.com.tw/3669731/overview","observedAt":"2026-12-20","units":[{"id":"a7-22-listing-1","title":"合謙學｜三改二房平車","priceWan":2288.0,"area":46.93,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"3/14樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面固定車位；面積12.762坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7531346","crawled":"3 weeks ago","excludeRes":false,"note":"來源列車位價220萬元；說明文另列2衛，結構欄及基本資訊列1衛，需看屋核實。"}],"devBrand":"合謙建設（寶佳機構）","isBaojia":true,"walkM":630,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0444801991866%2C121.3882678332075&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-23","name":"允將大作","zone":"中心商業區","address":"桃園市龜山區文化一路、樂善三路口","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"允將建設股份有限公司","age":"0年","commonArea":"33.8%","floors":"地上31層,地下6層","usePlan":"住商用","usageGroup":"mixed","a7m":937,"wqm":872,"lsm":305,"walkMin":14,"walkNote":"人行路線距 A7 出口 1 約 1,147 公尺（依 80 公尺/分估算約 14 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","視聽室","親子遊戲區","兒童遊戲區","廚藝教室","信箱區","曬被區","Lounge Bar","家教室"],"amenityTags":["lobby","parcel","lounge","garden","sky_garden","reading","kids","kitchen","cinema","meeting","dry"],"sourceUrl":"https://market.591.com.tw/103862/overview","observedAt":"2026-12-20","units":[{"id":"a7-23-listing-1","title":"允將大作｜高樓兩房車","priceWan":1218.0,"area":32.92,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"22/31樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式9.5坪","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21355046.html","crawled":"2 weeks ago","excludeRes":false,"note":"來源有效期2027-01-31；廣告內文另寫2房1廳1衛，採結構欄2房2廳1衛並保留衝突。"},{"id":"a7-23-listing-2","title":"允將大作｜高樓一房車","priceWan":988.0,"area":27.72,"layout":"1房1廳1衛","rooms":1,"baths":1.0,"floor":"29/31樓","floorTypes":["high"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21231389.html","crawled":"last month","excludeRes":false,"note":"來源有效期2027-01-09。"}],"devBrand":"允將建設","isBaojia":false,"walkM":1147,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04942830682594%2C121.3832210723514&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-24","name":"欣時代","zone":"中心商業區","address":"桃園市龜山區華亞三路39巷49號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"欣巴巴事業股份有限公司","age":"2年","commonArea":"32~33%","floors":"地上30層、地下6層（使照）","usePlan":"一般零售或服務業、一般事務所、集合住宅","usageGroup":"mixed","a7m":850,"wqm":856,"lsm":399,"walkMin":13,"walkNote":"人行路線距 A7 出口 1 約 1,025 公尺（依 80 公尺/分估算約 13 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","閱覽室","健身房","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","reading"],"sourceUrl":"https://market.591.com.tw/35783/overview","observedAt":"2026-12-20","units":[{"id":"a7-24-listing-1","title":"欣時代｜三房平車","priceWan":1688.0,"area":44.51,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"7/30樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面固定車位；面積8.507坪","source":"永慶不動產","url":"https://buy.yungching.com.tw/house/7625581","crawled":"2 days ago","excludeRes":false,"note":"來源列車位價180萬元。"},{"id":"a7-24-listing-2","title":"欣時代｜兩房兩衛平車","priceWan":1598.0,"area":37.52,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"13/30樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面固定車位；面積9.039坪","source":"永慶不動產","url":"https://buy.yungching.com.tw/house/7588438","crawled":"last month","excludeRes":false,"note":"建坪含車位；總價是否已含車位價，未另見明示。"}],"devBrand":"欣巴巴事業","isBaojia":false,"walkM":1025,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04855025517652%2C121.3829544738372&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-25","name":"新潤翡麗","zone":"中心商業區","address":"桃園市龜山區華亞三路39巷1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"新潤建設機構","age":"5","commonArea":"33.5~34.5%","floors":"地上24層、地下5層（使照）","usePlan":"一般零售業(G3)、辦公室(G2)、集合住宅(H2)、幼兒園(F3)、托嬰中心(F3)、短期補習班(D5)","usageGroup":"residential","a7m":993,"wqm":1038,"lsm":335,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,231 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["空中花園","游泳池","健身房","SPA","書窖","輕食餐廳","蒸氣室","烤箱","宅配室"],"amenityTags":["parcel","gym","garden","sky_garden","pool","spa"],"sourceUrl":"https://market.591.com.tw/42578/overview","observedAt":"2026-12-20","units":[{"id":"a7-25-listing-1","title":"新潤翡麗｜高樓一房車","priceWan":890.0,"area":25.24,"layout":"1房1廳1衛","rooms":1,"baths":1.0,"floor":"23/24樓","floorTypes":["high"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21320564.html","crawled":"3 weeks ago","excludeRes":false,"note":"來源有效期2027-01-24。"},{"id":"a7-25-listing-2","title":"新潤翡麗｜三房平車","priceWan":1480.0,"area":36.29,"layout":"3房2廳1衛","rooms":3,"baths":1.0,"floor":"14/24樓","floorTypes":["high"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21375351.html","crawled":"last week","excludeRes":false,"note":"來源有效期2027-02-03。"}],"devBrand":"新潤機構","isBaojia":false,"walkM":1231,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04938919997169%2C121.3813748006212&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-26","name":"新潤鉑麗","zone":"中心商業區","address":"桃園市龜山區華亞三路39巷2號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"新潤興業股份有限公司","age":"","commonArea":"約33.5%（來源社區欄）","floors":"地上15層、地下4層（使照）","usePlan":"H2集合住宅、門廳、供管委會使用空間、G3一般零售業","usageGroup":"residential","a7m":986,"wqm":1055,"lsm":365,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,214 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","輕食餐廳","兒童遊戲室","家教教室"],"amenityTags":["lobby","kids"],"sourceUrl":"https://www.shinruenn.com/projects/classic","observedAt":"2026-12-20","units":[{"id":"a7-26-listing-1","title":"新潤鉑麗｜頂樓三房車","priceWan":1858.0,"area":44.28,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"15/15樓","floorTypes":["top","high"],"parking":"flat","parkingText":"坡道平面；車位7.75坪","source":"21世紀不動產","url":"https://www.century21.com.tw/agent/j114-0097/buy/7636169","crawled":"3 days ago","excludeRes":false,"note":"來源明示總建坪及總價均含車位。"}],"devBrand":"新潤機構","isBaojia":false,"walkM":1214,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04920644642699%2C121.3811137946858&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-27","name":"根津苑","zone":"中心商業區","address":"桃園市龜山區樂善三路100號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻承建設","age":"6","commonArea":"約32.0%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業","usageGroup":"residential","a7m":718,"wqm":861,"lsm":560,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 858 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["中庭花園","空中花園","交誼廳","會議室","閱覽室","健身房","親子遊戲區"],"amenityTags":["gym","lounge","garden","sky_garden","reading","kids","meeting"],"sourceUrl":"https://market.591.com.tw/42712","observedAt":"2026-12-20","units":[{"id":"a7-27-listing-1","title":"根津苑｜二房平車","priceWan":1298.0,"area":34.66,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"2/15樓","floorTypes":["low"],"parking":"flat","parkingText":"平面式","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21258133.html","crawled":"last week","excludeRes":false,"note":"來源有效期2027-01-13；舊描述仍列1380萬元，採結構欄1298萬元；同樓同坪另有重複刊登。"},{"id":"a7-27-listing-2","title":"根津苑｜三房車","priceWan":1758.0,"area":44.24,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"8/15樓","floorTypes":["mid"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21155744.html","crawled":"last month","excludeRes":false,"note":"來源有效期2027-01-04；同樓同坪另有重複刊登。"}],"devBrand":"鴻承建設（寶佳機構）","isBaojia":true,"walkM":858,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04710562824889%2C121.382450244175&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-28","name":"華悅城","zone":"中心商業區","address":"桃園市龜山區樂善三路85號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"興富發建設股份有限公司","age":"3","commonArea":"34%","floors":"地上18層、地下4層（使照）","usePlan":"H2:集合住宅","usageGroup":"residential","a7m":725,"wqm":779,"lsm":519,"walkMin":12,"walkNote":"人行路線距 A7 出口 1 約 953 公尺（依 80 公尺/分估算約 12 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","閱覽室","游泳池","健身房","親子遊戲區","SPA","KTV","俱樂部","廚藝教室","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","kids","pool","kitchen","ktv","meeting","spa"],"sourceUrl":"https://market.591.com.tw/5925858/overview","observedAt":"2026-12-20","units":[{"id":"a7-28-listing-1","title":"華悅城｜三房平車","priceWan":1650.0,"area":41.05,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"17/18樓","floorTypes":["high"],"parking":"flat","parkingText":"平面車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21124146.html","crawled":"2 weeks ago","excludeRes":false,"note":"來源有效期2026-12-21。"},{"id":"a7-28-listing-2","title":"華悅城｜二房露臺","priceWan":1298.0,"area":23.77,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"2/18樓","floorTypes":["low"],"parking":"unknown","parkingText":"無車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21272446.html","crawled":"last week","excludeRes":false,"note":"來源有效期2027-01-16；總價不含車位，因來源明示無車位。"}],"devBrand":"興富發建設","isBaojia":false,"walkM":953,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0475%2C121.38338&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-29","name":"富宇悅峰","zone":"中心商業區","address":"桃園市龜山區文化二路271號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設股份有限公司","age":"4","commonArea":"33.5~40%","floors":"地上14層、地下4層（使照）","usePlan":"住宅","usageGroup":"residential","a7m":804,"wqm":1184,"lsm":807,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,239 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","視聽室","健身房","親子遊戲區","瑜伽教室","廚藝教室","信箱區","曬被區"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","kids","yoga","kitchen","cinema","dry"],"sourceUrl":"https://market.591.com.tw/101477/overview","observedAt":"2026-12-20","units":[{"id":"a7-29-listing-1","title":"富宇悅峰｜二房平車","priceWan":1468.0,"area":38.59,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"6/14樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面固定車位；面積8.559坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7107482","crawled":"last month","excludeRes":false,"note":"建坪含車位；總價是否已含車位價，未另見明示。"}],"devBrand":"富宇建設","isBaojia":false,"walkM":1239,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0456672802805%2C121.3791209660903&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-30","name":"合遠新天地","zone":"中心商業區","address":"桃園市龜山區華亞三路199巷1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"合遠建設股份有限公司","age":"6","commonArea":"31~32%","floors":"地上15層、地下4層（使照）","usePlan":"G3:店舖,H2:集合住宅","usageGroup":"residential","a7m":948,"wqm":1214,"lsm":646,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,301 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房"],"amenityTags":["lobby","gym","lounge","garden","reading"],"sourceUrl":"https://market.591.com.tw/35816/overview","observedAt":"2026-12-20","units":[{"id":"a7-30-listing-1","title":"合遠新天地｜三房平車","priceWan":1900.0,"area":51.75,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"11/15樓","floorTypes":["mid"],"parking":"flat","parkingText":"1個坡道平面；面積9.93坪、車位總價220萬元","source":"信義房屋","url":"https://www.sinyi.com.tw/buy/house/80346U?breadcrumb=mrt","crawled":"last month","excludeRes":false,"note":"來源標示租賃中。"},{"id":"a7-30-listing-2","title":"合遠新天地｜三房車位","priceWan":1800.0,"area":49.46,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"6/15樓","floorTypes":["mid"],"parking":"any","parkingText":"來源物件名稱列有車位，型式未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/43357/sell","crawled":"2 days ago","excludeRes":false,"note":"僅採本社區待售段落、名稱明示合遠新天地；尚無實際 detail URL。"}],"devBrand":"合遠建設（寶佳機構）","isBaojia":true,"walkM":1301,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04744041563545%2C121.3789660648117&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-31","name":"水悅青青","zone":"中心商業區","address":"桃園市龜山區華亞三路39巷36號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻承建設股份有限公司","age":"4","commonArea":"32%","floors":"地上14層、地下5層（使照）","usePlan":"集合住宅.日用品零售業","usageGroup":"residential","a7m":804,"wqm":843,"lsm":448,"walkMin":12,"walkNote":"人行路線距 A7 出口 1 約 976 公尺（依 80 公尺/分估算約 12 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房","KTV","兒童遊戲區"],"amenityTags":["lobby","gym","lounge","garden","reading","kids","ktv"],"sourceUrl":"https://market.591.com.tw/104751/overview","observedAt":"2026-12-20","units":[{"id":"a7-31-listing-1","title":"水悅青青｜二房平車","priceWan":1468.0,"area":35.5,"layout":"2房1廳1衛","rooms":2,"baths":1.0,"floor":"2/14樓","floorTypes":["low"],"parking":"flat","parkingText":"平面式10.046坪","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21359353.html","crawled":"2 days ago","excludeRes":false,"note":"來源有效期2027-01-31；住商同價同坪刊登標2廳，依此來源結構欄採1廳。"}],"devBrand":"鴻承建設（寶佳機構）","isBaojia":true,"walkM":976,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04810766758959%2C121.3829117537886&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-32","name":"文華天際","zone":"中心商業區","address":"桃園市龜山區華亞三路199巷2號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"合遠建設股份有限公司","age":"6","commonArea":"32.5%","floors":"地上22層、地下4層（使照）","usePlan":"H2集合住宅等詳概要表","usageGroup":"residential","a7m":941,"wqm":1226,"lsm":677,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,320 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","視聽室","游泳池","健身房","KTV","瑜伽教室","信箱區","兒童遊戲區","烤箱區","棋藝室","練琴房"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","kids","yoga","pool","cinema","ktv"],"sourceUrl":"https://market.591.com.tw/3681578/overview","observedAt":"2026-12-20","units":[{"id":"a7-32-listing-1","title":"文華天際｜高樓三房車","priceWan":2088.0,"area":49.16,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"12/22樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面，另配機車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21210519.html","crawled":"yesterday","excludeRes":false,"note":"來源明列桃園龜山華亞三路及社區名稱。"}],"devBrand":"合遠建設（寶佳機構）","isBaojia":true,"walkM":1320,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04720812957614%2C121.378808407426&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-33","name":"大亮時代","zone":"中心商業區","address":"桃園市龜山區文化一路512巷66-1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大亮建築股份有限公司","age":"2年","commonArea":"33.9%","floors":"地上15層、地下4層（使照）","usePlan":"G3一般零售業，G2事務所及工商服務業，H2集合住宅","usageGroup":"residential","a7m":378,"wqm":669,"lsm":863,"walkMin":6,"walkNote":"人行路線距 A7 出口 1 約 450 公尺（依 80 公尺/分估算約 6 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","曬被區"],"amenityTags":["lobby","garden","sky_garden","dry"],"sourceUrl":"https://market.591.com.tw/105105/overview","observedAt":"2026-12-20","units":[{"id":"a7-33-listing-1","title":"大亮時代｜三房兩衛","priceWan":1380.0,"area":26.15,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"6/15樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"永義房屋","url":"https://buy.yungching.com.tw/house/6943815","crawled":"last month","excludeRes":true,"note":"來源社區名大亮時代A7；地址龜山文化一路；登記用途一般事務所，勿當作一般住宅。"}],"devBrand":"大亮建築","isBaojia":false,"walkM":450,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04451207377888%2C121.3843780717152&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-34","name":"大亮泊","zone":"中心商業區","address":"桃園市龜山區文化一路366號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大亮建築股份有限公司","age":"0年","commonArea":"33.9%","floors":"地上29層、地下6層（使照）","usePlan":"G3一般零售業、G2一般事務所、H2集合住宅","usageGroup":"mixed","a7m":640,"wqm":540,"lsm":643,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 655 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["中庭花園","空中花園","交誼廳","游泳池","健身房","接待大廳"],"amenityTags":["lobby","gym","lounge","garden","sky_garden","pool"],"sourceUrl":"https://market.591.com.tw/5855860/overview","observedAt":"2026-12-20","units":[{"id":"a7-34-listing-1","title":"大亮泊｜頂樓開放空間","priceWan":838.0,"area":17.29,"layout":"開放式1衛","rooms":null,"baths":1.0,"floor":"29/29樓","floorTypes":["top","high"],"parking":"unknown","parkingText":"無車位","source":"21世紀不動產","url":"https://century21.com.tw/buypage/7636634","crawled":"last month","excludeRes":true,"note":"來源登記用途為事務所及工商服務業，勿當作一般住宅；來源明示無車位。"}],"devBrand":"大亮建築","isBaojia":false,"walkM":655,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04699777221463%2C121.3856882359539&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-35","name":"富宇上城","zone":"郵政物流","address":"桃園市龜山區文禾路239號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設、順達科技","age":"","commonArea":"33.5%","floors":"地上24層、地下4層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":1309,"wqm":771,"lsm":649,"walkMin":18,"walkNote":"人行路線距 A7 出口 1 約 1,439 公尺（依 80 公尺/分估算約 18 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房","兒童遊戲區","瑜伽教室","Lounge Bar","全日餐廳","咖啡廳","運動交誼空間","多媒體影音室"],"amenityTags":["lobby","gym","lounge","garden","reading","kids","yoga","cinema"],"sourceUrl":"https://www.house579.com.tw/community/2988cc08-c018-42a1-8807-373457ae624c","observedAt":"2026-12-20","units":[{"id":"a7-35-listing-1","title":"富宇上城｜高樓二房車","priceWan":1350.0,"area":33.03,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"15/24樓","floorTypes":["high"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21452261.html","crawled":"2 days ago","excludeRes":false,"note":"來源有效期2027-02-16。"}],"devBrand":"富宇建設","isBaojia":false,"walkM":1439,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05252%2C121.38918&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-36","name":"禾悅花園","zone":"郵政物流","address":"桃園市龜山區樂學路118號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"禾聯股份有限公司","age":"1年","commonArea":"33.5%","floors":"地上29層、地下5層（使照）","usePlan":"一般服務業日常用品零售業集合住宅","usageGroup":"residential","a7m":1111,"wqm":758,"lsm":377,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,314 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","游泳池","健身房","親子遊戲區","KTV","廚藝教室","信箱區","兒童遊戲區","咖啡廳"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","pool","kitchen","ktv"],"sourceUrl":"https://market.591.com.tw/50425/overview","observedAt":"2026-12-20","units":[{"id":"a7-36-listing-1","title":"禾悅花園｜高樓三房車","priceWan":1398.0,"area":35.54,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"22/29樓","floorTypes":["high"],"parking":"flat","parkingText":"私有坡道平面；公設內含車位10.81坪","source":"住商不動產","url":"https://www.hbhousing.com.tw/detail?sn=TS146186","crawled":"last month","excludeRes":false,"note":""},{"id":"a7-36-listing-2","title":"禾悅花園｜四房三衛車","priceWan":2188.0,"area":57.56,"layout":"4房2廳3衛","rooms":4,"baths":3.0,"floor":"23/29樓","floorTypes":["high"],"parking":"any","parkingText":"有車位","source":"591售屋網","url":"https://sale.591.com.tw/home/house/detail/2/21409198.html","crawled":"2 days ago","excludeRes":false,"note":"來源有效期2027-02-09。"}],"devBrand":"禾聯集團","isBaojia":false,"walkM":1314,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05120363504825%2C121.3863490107153&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-37","name":"耀台北","zone":"郵政物流","address":"桃園市龜山區樂學路99號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和耀建設、寶佳機構","age":"","commonArea":"約31.5%","floors":"地上15層、地下4層（使照）","usePlan":"日用品零售業兼一般零售業.集合住宅","usageGroup":"residential","a7m":1107,"wqm":774,"lsm":349,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,311 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","健身房","親子遊戲區","瑜伽教室","廚藝教室","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","yoga","kitchen","meeting"],"sourceUrl":"https://community.yungching.com.tw/building/53952","observedAt":"2026-12-20","units":[{"id":"a7-37-listing-1","title":"耀台北｜二房機械車","priceWan":1598.0,"area":32,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"11/15樓","floorTypes":["mid"],"parking":"any","parkingText":"坡道機械固定車位；面積6.517坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7502201","crawled":"last month","excludeRes":false,"note":"建坪含車位；總價是否已含車位價，未另見明示。"}],"devBrand":"和耀建設（寶佳機構）","isBaojia":true,"walkM":1311,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05118224233901%2C121.3860494724591&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-38","name":"皇普MVP","zone":"郵政物流","address":"桃園市龜山區樂學路95號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"皇普建設股份有限公司","age":"4","commonArea":"31.86%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業兼一般服務業","usageGroup":"residential","a7m":1088,"wqm":862,"lsm":222,"walkMin":17,"walkNote":"人行路線距 A7 出口 1 約 1,348 公尺（依 80 公尺/分估算約 17 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","健身房","親子遊戲區","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids"],"sourceUrl":"https://market.591.com.tw/35741/overview","observedAt":"2026-12-20","units":[{"id":"a7-38-listing-1","title":"皇普MVP｜頂樓三房車","priceWan":1890.0,"area":46.26,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"15/15樓","floorTypes":["top","high"],"parking":"any","parkingText":"有車位","source":"信義房屋","url":"https://sinyi.com.tw/buy/house/4340MC","crawled":"last month","excludeRes":false,"note":""}],"devBrand":"皇普建設（寶佳機構）","isBaojia":true,"walkM":1348,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05099942143993%2C121.3845640453469&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-39","name":"富宇敦峰","zone":"郵政物流","address":"桃園市龜山區樂學路339巷1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設股份有限公司","age":"5","commonArea":"33.5%","floors":"地上15層、地下3層（使照）","usePlan":"一般零售業、辦公室、集合住宅","usageGroup":"residential","a7m":1196,"wqm":1031,"lsm":52,"walkMin":21,"walkNote":"人行路線距 A7 出口 1 約 1,698 公尺（依 80 公尺/分估算約 21 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","健身房","桌球室","親子遊戲區","俱樂部","瑜伽教室","曬被區","長青學院"],"amenityTags":["lobby","gym","garden","sky_garden","kids","yoga","sports","dry"],"sourceUrl":"https://market.591.com.tw/35725/overview","observedAt":"2026-12-20","units":[{"id":"a7-39-listing-1","title":"富宇敦峰｜三房車","priceWan":1736.0,"area":40.92,"layout":"3房2廳1衛","rooms":3,"baths":1.0,"floor":"3/15樓","floorTypes":["low"],"parking":"any","parkingText":"有車位，來源列車位價230萬元","source":"永慶不動產","url":"https://buy.yungching.com.tw/house/7646571","crawled":"today","excludeRes":false,"note":""}],"devBrand":"富宇建設","isBaojia":false,"walkM":1698,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05179712118674%2C121.383107791087&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-40","name":"玄泰V1","zone":"郵政物流","address":"桃園市龜山區樂學一路3號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"允泰開發有限公司","age":"3","commonArea":"31.9%","floors":"地上24層、地下5層（使照）","usePlan":"G3一般零售業、G2事務所及工商服務業、H2集合住宅","usageGroup":"residential","a7m":979,"wqm":910,"lsm":264,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,236 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","會議室","健身房","兒童遊戲區","多功能休閒室","防災會議中心"],"amenityTags":["lobby","gym","lounge","kids","meeting"],"sourceUrl":"https://market.591.com.tw/101668/overview","observedAt":"2026-12-20","units":[{"id":"a7-40-listing-1","title":"玄泰V1｜三房平車","priceWan":1590.0,"area":37.24,"layout":"3房2廳1衛","rooms":3,"baths":1.0,"floor":"4/24樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面固定車位；面積9.648坪","source":"永義房屋","url":"https://buy.yungching.com.tw/house/7065012","crawled":"3 weeks ago","excludeRes":true,"note":"登記用途一般事務所，勿當作一般住宅；來源列車位價200萬元。"},{"id":"a7-40-listing-2","title":"玄泰V1｜開放空間平車","priceWan":1400.0,"area":39.79,"layout":"開放空間，房廳衛未提供","rooms":null,"baths":null,"floor":"5/24樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面固定車位；面積9.648坪","source":"有巢氏房屋","url":"https://buy.yungching.com.tw/house/7438415","crawled":"last month","excludeRes":true,"note":"登記用途一般事務所，勿當作一般住宅；來源列車位價200萬元。"}],"devBrand":"允泰開發","isBaojia":false,"walkM":1236,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0497671601483%2C121.3830004444577&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-41","name":"和耀恆美","zone":"郵政物流","address":"桃園市龜山區樂學路133號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和耀建設股份有限公司","age":"4","commonArea":"32~32.5%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業","usageGroup":"residential","a7m":1113,"wqm":756,"lsm":382,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,319 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","閱覽室","健身房","兒童遊戲區","多功能會議室","韻律教室","垃圾儲藏室","廚餘冷藏室"],"amenityTags":["lobby","gym","garden","sky_garden","reading","kids","meeting"],"sourceUrl":"https://market.591.com.tw/102837/overview","observedAt":"2026-12-20","units":[{"id":"a7-41-public-1","title":"四樓兩房車","priceWan":1480.0,"area":37.6,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"4/15樓","floorTypes":["low"],"parking":"flat","parkingText":"坡道平面","source":"樂屋網","url":"https://community.rakuya.com.tw/52963/sell/info?ehid=00316734860458e&from=communityInfoSell","crawled":"2 weeks ago","excludeRes":false,"note":"建坪含車位；原欄另列2陽台。"}],"devBrand":"和耀建設（寶佳機構）","isBaojia":true,"walkM":1319,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05122034046642%2C121.3864098960174&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-42","name":"和發大境","zone":"樂善國小","address":"桃園市龜山區長慶三街71號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和發建設股份有限公司","age":"3","commonArea":"33%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、日用品零售業","usageGroup":"residential","a7m":1561,"wqm":1275,"lsm":353,"walkMin":25,"walkNote":"人行路線距 A7 出口 1 約 2,039 公尺（依 80 公尺/分估算約 25 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","會議室","閱覽室","健身房","兒童遊戲區"],"amenityTags":["lobby","gym","garden","sky_garden","reading","kids","meeting"],"sourceUrl":"https://market.591.com.tw/104835/overview","observedAt":"2026-12-20","units":[{"id":"a7-42-public-1","title":"十三樓兩房車","priceWan":1558.0,"area":38.04,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"13/15樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21288185.html","crawled":"last month","excludeRes":false,"note":"建坪含車位；頁面有效期至2027-01-18，不代表已確認續售。"}],"devBrand":"和發建設（寶佳機構）","isBaojia":true,"walkM":2039,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05519760411562%2C121.3836877335975&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-43","name":"鴻築鴻典","zone":"樂善國小","address":"桃園市龜山區長慶二街1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻築建設股份有限公司","age":"","commonArea":"32.5%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業","usageGroup":"residential","a7m":1441,"wqm":1208,"lsm":214,"walkMin":23,"walkNote":"人行路線距 A7 出口 1 約 1,868 公尺（依 80 公尺/分估算約 23 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","健身房","媽媽教室","閱覽室","電話亭KTV","軟式飛鏢台"],"amenityTags":["lobby","gym","reading","ktv"],"sourceUrl":"https://hongzhu.tw/case-in.php?id=21&type=","observedAt":"2026-12-20","units":[{"id":"a7-43-public-1","title":"七樓兩房雙衛","priceWan":1599.0,"area":38.15,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"7/15樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/49565/sell/info?ehid=0694cb343183753&from=communitySearchSell&func=ListComtyRecom","crawled":"5 months ago","excludeRes":false,"note":"數值取自樂田田頁的附近推薦卡片，但該卡明確具名鴻築鴻典、樂學路，實際detail為49565本社區。detail未能開啟；快取較舊，須回原刊登確認續售。"}],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":1868,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05403094520682%2C121.3831040745563&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-44","name":"鴻築樂捷市","zone":"樂善國小","address":"桃園市龜山區長慶三街18號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻築建設股份有限公司","age":"6","commonArea":"31.5%","floors":"地上15層、地下3層（使照）","usePlan":"日用品零售或服務業.集合住宅","usageGroup":"residential","a7m":1479,"wqm":1277,"lsm":239,"walkMin":24,"walkNote":"人行路線距 A7 出口 1 約 1,882 公尺（依 80 公尺/分估算約 24 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","視聽室","健身房","親子遊戲區","瑜伽教室","廚藝教室","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids","yoga","kitchen","cinema"],"sourceUrl":"https://market.591.com.tw/42441/overview","observedAt":"2026-12-20","units":[{"id":"a7-44-public-1","title":"二樓三房","priceWan":1798.0,"area":45.36,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"2/15樓","floorTypes":["low"],"parking":"unknown","parkingText":"未核實","source":"住商不動產","url":"https://www.hbhousing.com.tw/buyhouse/community/Lbd410755064a40","crawled":"yesterday","excludeRes":false,"note":"社區別名AiCity樂捷市；只採明確標名樂捷市與長慶三街的物件。"},{"id":"a7-44-public-2","title":"十三樓兩房","priceWan":1388.0,"area":33.23,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"13/15樓","floorTypes":["high"],"parking":"unknown","parkingText":"未核實","source":"住商不動產","url":"https://www.hbhousing.com.tw/buyhouse/community/Lbd410755064a40","crawled":"yesterday","excludeRes":false,"note":"來源物件編號TS150462；標題含車，車位類型與總價是否含車未核實。"}],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":1882,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0542509289307%2C121.382343187427&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-45","name":"奇幻莊園","zone":"樂善國小","address":"桃園市龜山區長慶三街38號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"佳晟建設股份有限公司","age":"6","commonArea":"32%","floors":"地上14層、地下4層（使照）","usePlan":"日常用品零售業、集合住宅","usageGroup":"residential","a7m":1502,"wqm":1282,"lsm":265,"walkMin":24,"walkNote":"人行路線距 A7 出口 1 約 1,916 公尺（依 80 公尺/分估算約 24 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","會議室","視聽室","親子遊戲區"],"amenityTags":["lobby","garden","kids","cinema","meeting"],"sourceUrl":"https://market.591.com.tw/35653/overview","observedAt":"2026-12-20","units":[{"id":"a7-45-public-1","title":"三樓兩房車","priceWan":1398.0,"area":35.83,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"3/14樓","floorTypes":["low"],"parking":"flat","parkingText":"平面車位","source":"樂屋網","url":"https://community.rakuya.com.tw/43297/sell/info?ehid=0cb53b339945455&from=communitySearchSell","crawled":"5 months ago","excludeRes":false,"note":"數值取自同社區待售列表，列表標示平面車位；detail未能開啟。快取較舊，未核實續售。"}],"devBrand":"佳晟建設（寶佳機構）","isBaojia":true,"walkM":1916,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05451016432559%2C121.3825867471574&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-46","name":"樂田田","zone":"樂善國小","address":"桃園市龜山區長慶三街82號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"佳晟建設股份有限公司","age":"4","commonArea":"32.6%","floors":"地上14層、地下4層（使照）","usePlan":"集合住宅、日常用品零售業","usageGroup":"residential","a7m":1542,"wqm":1204,"lsm":391,"walkMin":26,"walkNote":"人行路線距 A7 出口 1 約 2,082 公尺（依 80 公尺/分估算約 26 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","健身房","親子遊戲區","兒童遊戲區"],"amenityTags":["lobby","gym","lounge","garden","kids","meeting"],"sourceUrl":"https://market.591.com.tw/102107/overview","observedAt":"2026-12-20","units":[{"id":"a7-46-public-1","title":"頂樓兩房車","priceWan":1298.0,"area":33.59,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"14/14樓","floorTypes":["top","high"],"parking":"any","parkingText":"有車位，類型未核實","source":"樂屋網","url":"https://community.rakuya.com.tw/43292?from=realprice-community","crawled":"2 weeks ago","excludeRes":false,"note":"同頁另有同為33.59坪、14樓、兩房的1358萬刊登，可能重複或不同報價；此處只保留較低一筆，不能當成獨立戶數。"}],"devBrand":"佳晟建設（寶佳機構）","isBaojia":true,"walkM":2082,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05510491074217%2C121.3848358524272&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-47","name":"台北國際村","zone":"樂善國小","address":"桃園市龜山區長慶一街45巷26號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和發建設股份有限公司","age":"4","commonArea":"31~32%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、日用品零售業","usageGroup":"residential","a7m":1404,"wqm":1143,"lsm":211,"walkMin":23,"walkNote":"人行路線距 A7 出口 1 約 1,856 公尺（依 80 公尺/分估算約 23 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","會議室","閱覽室","健身房","親子遊戲區"],"amenityTags":["lobby","gym","garden","reading","kids","meeting"],"sourceUrl":"https://market.591.com.tw/35687/overview","observedAt":"2026-12-20","units":[{"id":"a7-47-public-1","title":"七樓三房車","priceWan":1888.0,"area":48.51,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"7/15樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面","source":"樂屋網","url":"https://www.rakuya.com.tw/sell_item/info?ehid=0b4aa5363083994&from=list_regular","crawled":"2 weeks ago","excludeRes":false,"note":"建坪含車位；刊登日期2026-12-01。"}],"devBrand":"和發建設（寶佳機構）","isBaojia":true,"walkM":1856,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05378594848078%2C121.3837849952811&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-48","name":"豐邑氧森","zone":"樂善國小","address":"桃園市龜山區樂學路622巷60號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"豐邑建設","age":"","commonArea":"33.17%~33.18%（代銷刊載）","floors":"地上21層、地下4層（使照）","usePlan":"一般零售業、住宅及集合住宅","usageGroup":"residential","a7m":1648,"wqm":1354,"lsm":433,"walkMin":26,"walkNote":"人行路線距 A7 出口 1 約 2,120 公尺（依 80 公尺/分估算約 26 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","健身房","瑜伽教室","交誼廳","視聽室","廚藝教室","親子遊戲區"],"amenityTags":["lobby","gym","lounge","garden","kids","yoga","kitchen","cinema"],"sourceUrl":"https://construct.fong-yi.com.tw/performance/show/95","observedAt":"2026-12-20","units":[{"id":"a7-48-public-1","title":"十六樓兩房車","priceWan":1388.0,"area":33.71,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"16/21樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面","source":"永慶房仲網","url":"https://community.yungching.com.tw/building/86603/sale","crawled":"last month","excludeRes":false,"note":"原開1428萬，頁面顯示降為1388萬；來源列車位價240萬。"},{"id":"a7-48-public-2","title":"頂樓兩房車","priceWan":1398.0,"area":33.71,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"21/21樓","floorTypes":["top","high"],"parking":"flat","parkingText":"坡道平面","source":"永慶房仲網","url":"https://community.yungching.com.tw/building/86603/sale","crawled":"last month","excludeRes":false,"note":"原開1498萬，頁面顯示1398萬；未取得detail URL。"}],"devBrand":"豐邑建設","isBaojia":false,"walkM":2120,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.055964%2C121.383543&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-49","name":"玄泰T1","zone":"待確認","address":"桃園市龜山區樂善二路341號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"群泰開發有限公司","age":"0年","commonArea":"33%","floors":"地上25層、地下5層（使照）","usePlan":"G3一般零售業、G2事務所及工商服務業、H2集合住宅","usageGroup":"residential","a7m":650,"wqm":196,"lsm":915,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 887 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","兒童遊戲區","瑜伽教室","信箱區","羽球室","重訓健身房","多功能宴會廳","休憩區","閱讀室","鋼琴室"],"amenityTags":["lobby","parcel","gym","lounge","kids","yoga"],"sourceUrl":"https://market.591.com.tw/3699548/overview","observedAt":"2026-12-20","units":[{"id":"a7-49-public-1","title":"二十四樓事務所","priceWan":1399.0,"area":35.83,"layout":"開放式事務所（隔間未核實）","rooms":null,"baths":null,"floor":"24/25樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式8.64坪","source":"591商用地產","url":"https://business.591.com.tw/sale/21288067","crawled":"today","excludeRes":true,"note":"來源為辦公出售，用途一般事務所；不能當作住宅兩房或併入住宅開價比較。"}],"devBrand":"群泰開發","isBaojia":false,"walkM":887,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04613790537608%2C121.3889705473827&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-50","name":"丹佛花都","zone":"待確認","address":"桃園市龜山區樂善一路250號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"聯宏開發股份有限公司","age":"0年","commonArea":"34.5%","floors":"地上15層、地下5層（使照）","usePlan":"G3一般零售業、H2集合住宅","usageGroup":"residential","a7m":461,"wqm":340,"lsm":945,"walkMin":7,"walkNote":"人行路線距 A7 出口 1 約 584 公尺（依 80 公尺/分估算約 7 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","游泳池","健身房","兒童遊戲區","瑜伽教室","家教室"],"amenityTags":["lobby","gym","lounge","garden","sky_garden","reading","kids","yoga","pool"],"sourceUrl":"https://market.591.com.tw/5923235/overview","observedAt":"2026-12-20","units":[{"id":"a7-50-public-1","title":"七樓兩房車","priceWan":1038.0,"area":24.43,"layout":"2房1廳1衛","rooms":2,"baths":1.0,"floor":"7/15樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21434097.html","crawled":"yesterday","excludeRes":false,"note":"建坪含車位；原欄另列1陽台；頁面有效期至2027-02-13。"},{"id":"a7-50-public-2","title":"十一樓三房車","priceWan":1388.0,"area":30.98,"layout":"3房2廳1衛","rooms":3,"baths":1.0,"floor":"11/15樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面（來源標題）","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21210122.html","crawled":"2 weeks ago","excludeRes":false,"note":"建坪含車位；原欄另列2陽台。"}],"devBrand":"聯宏開發","isBaojia":false,"walkM":584,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04488%2C121.38764&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-51","name":"富宇天玥","zone":"待確認","address":"桃園市龜山區長慶一街38號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設股份有限公司","age":"1年","commonArea":"34.5%","floors":"地上13層、地下3層（使照）","usePlan":"日用品零售業、集合住宅","usageGroup":"residential","a7m":1343,"wqm":1070,"lsm":198,"walkMin":22,"walkNote":"人行路線距 A7 出口 1 約 1,786 公尺（依 80 公尺/分估算約 22 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","視聽室","健身房","曬被區","宅配室","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","cinema","dry"],"sourceUrl":"https://market.591.com.tw/5933832/overview","observedAt":"2026-12-20","units":[{"id":"a7-51-public-1","title":"十樓兩房車","priceWan":1558.0,"area":31.46,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"10/13樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21406130.html","crawled":"last week","excludeRes":false,"note":"建坪含車位；原標題稱2+1房，依結構化格局欄保留2房；有效期至2027-02-08。"}],"devBrand":"富宇建設","isBaojia":false,"walkM":1786,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0532812357025%2C121.3842533331371&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-52","name":"興富發鉑悅","zone":"待確認","address":"桃園市龜山區文化一路與文桃路口(善捷段47地號)","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"興富發建設股份有限公司","age":"0年","commonArea":"34.2%","floors":"地上35層,地下6層","usePlan":"住商用","usageGroup":"mixed","a7m":814,"wqm":582,"lsm":515,"walkMin":11,"walkNote":"人行路線距 A7 出口 1 約 876 公尺（依 80 公尺/分估算約 11 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","閱覽室","游泳池","瑜伽教室","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","lounge","garden","sky_garden","reading","yoga","pool"],"sourceUrl":"https://market.591.com.tw/5884286/overview","observedAt":"2026-12-20","units":[{"id":"a7-52-public-1","title":"二十一樓兩房車","priceWan":1398.0,"area":35.3,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"21/35樓","floorTypes":["high"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21292158.html","crawled":"today","excludeRes":false,"note":"建坪含車位；頁面有效期至2027-01-19。"},{"id":"a7-52-public-2","title":"三十一樓兩房車","priceWan":1358.0,"area":35.32,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"31/35樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面","source":"樂屋網","url":"https://www.rakuya.com.tw/sell_item/info?ehid=0c787536135643c&from=list_regular","crawled":"yesterday","excludeRes":false,"note":"建坪含車位7.92坪；來源標預售屋，刊登日期2026-11-09。"}],"devBrand":"興富發建設","isBaojia":false,"walkM":876,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0485498%2C121.3859887&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-53","name":"和境心見","zone":"待確認","address":"桃園市龜山區文桃路123號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和境建設股份有限公司","age":"1年","commonArea":"33.5%","floors":"地上14層、地下4層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業.日用品零售業","usageGroup":"residential","a7m":1188,"wqm":550,"lsm":1560,"walkMin":21,"walkNote":"人行路線距 A7 出口 1 約 1,689 公尺（依 80 公尺/分估算約 21 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","健身房","兒童遊戲區","撞球室","圖書咖啡區","信箱區"],"amenityTags":["lobby","parcel","gym","garden","kids","sports"],"sourceUrl":"https://market.591.com.tw/5917253/overview","observedAt":"2026-12-20","units":[{"id":"a7-53-public-1","title":"頂樓三房","priceWan":1480.0,"area":32.87,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"13/13樓","floorTypes":["top","high"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21219618.html","crawled":"last month","excludeRes":false,"note":"原欄另列2陽台；價格與坪數是否含車位未核實；有效期至2027-01-07。"}],"devBrand":"和境建設（寶佳機構）","isBaojia":true,"walkM":1689,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0453662591987%2C121.3963158064038&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-54","name":"富宇富御","zone":"待確認","address":"桃園市龜山區文禾路197號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富宇建設","age":"","commonArea":"34.50%","floors":"地上24層、地下4層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":1191,"wqm":717,"lsm":537,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,282 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房","桌球室","親子遊戲區","兒童遊戲區","瑜伽教室","廚藝教室","高球室","全日餐廳","棋藝室","Lounge Bar","腳踏車專用梯"],"amenityTags":["lobby","gym","lounge","garden","reading","kids","yoga","kitchen","sports"],"sourceUrl":"https://www.hbhousing.com.tw/community/L24814369866f9a","observedAt":"2026-12-20","units":[{"id":"a7-54-public-1","title":"十樓三房車","priceWan":1550.0,"area":37.66,"layout":"3房2廳1衛","rooms":3,"baths":1.0,"floor":"10/23樓","floorTypes":["mid"],"parking":"flat","parkingText":"坡道平面","source":"樂屋網","url":"https://community.rakuya.com.tw/96505/sell/info?ehid=0ad6d336657927f&from=communitySearchSell&func=ListComtyRecom","crawled":"today","excludeRes":false,"note":"建坪含車位8.229坪；刊登日期2026-12-19。"}],"devBrand":"富宇建設","isBaojia":false,"walkM":1282,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05168612440553%2C121.38806032914&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-55","name":"大華旭","zone":"待確認","address":"桃園市龜山區樂學三路69巷1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大華建設股份有限公司","age":"2年","commonArea":"33.8%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業.日用品零售業兼一般零售業","usageGroup":"residential","a7m":1113,"wqm":981,"lsm":127,"walkMin":18,"walkNote":"人行路線距 A7 出口 1 約 1,423 公尺（依 80 公尺/分估算約 18 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["健身房","瑜伽教室","兒童遊戲區","多功能室"],"amenityTags":["gym","kids","yoga"],"sourceUrl":"https://market.591.com.tw/5868758/overview","observedAt":"2026-12-20","units":[{"id":"a7-55-public-1","title":"四樓兩房車","priceWan":1398.0,"area":31.99,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"4/15樓","floorTypes":["low"],"parking":"flat","parkingText":"平面式8.51坪","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21261926.html","crawled":"last month","excludeRes":false,"note":"建坪含車位；原廣告稱1.5衛，結構化欄為1衛，實際衛浴需現場確認。有效期至2027-01-14。"},{"id":"a7-55-public-2","title":"十四樓四房車","priceWan":2288.0,"area":51.12,"layout":"4房2廳2衛","rooms":4,"baths":2.0,"floor":"14/15樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式8.51坪","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21226744.html","crawled":"last month","excludeRes":false,"note":"建坪含車位；有效期至2027-01-08。"}],"devBrand":"大華建設","isBaojia":false,"walkM":1423,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05102527402483%2C121.3830652568955&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-56","name":"大亮波波","zone":"待確認","address":"桃園市龜山區樂善二路316號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"大亮建築股份有限公司","age":"0年","commonArea":"33.9%","floors":"地上22層、地下6層（使照）","usePlan":"G3一般零售業，G2事務所及工商服務業，H2集合住宅","usageGroup":"residential","a7m":585,"wqm":623,"lsm":661,"walkMin":8,"walkNote":"人行路線距 A7 出口 1 約 652 公尺（依 80 公尺/分估算約 8 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","瑜伽教室"],"amenityTags":["lobby","garden","sky_garden","yoga"],"sourceUrl":"https://market.591.com.tw/5923105/overview","observedAt":"2026-12-20","units":[{"id":"a7-56-public-1","title":"十四樓兩房車","priceWan":1088.0,"area":27.4,"layout":"2房2廳2衛","rooms":2,"baths":2.0,"floor":"14/22樓","floorTypes":["high"],"parking":"flat","parkingText":"坡道平面（來源標題）","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21308909.html","crawled":"last week","excludeRes":false,"note":"建坪含車位；有效期至2027-01-22。"}],"devBrand":"大亮建築","isBaojia":false,"walkM":652,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04647001578951%2C121.3847351024443&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-57","name":"君邑羅浮","zone":"待確認","address":"桃園市龜山區文化一路512巷25號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"法邑建設有限公司","age":"0年","commonArea":"33.75%","floors":"地上24層、地下5層（使照）","usePlan":"日用品零售業兼一般零售業或服務業.一般零售業等","usageGroup":"unknown","a7m":371,"wqm":657,"lsm":870,"walkMin":5,"walkNote":"人行路線距 A7 出口 1 約 437 公尺（依 80 公尺/分估算約 5 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","游泳池","健身房","兒童遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","kids","pool"],"sourceUrl":"https://market.591.com.tw/5876324/overview","observedAt":"2026-12-20","units":[{"id":"a7-57-public-1","title":"十五樓兩房車","priceWan":1788.0,"area":39.92,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"15/24樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式","source":"樂屋網","url":"https://community.rakuya.com.tw/85089/sell/info?ehid=0d1cc5366026952&from=communityInfoSell","crawled":"5 days ago","excludeRes":false,"note":"總價含車位200萬；建坪含車位9.776坪；原欄另列1陽台。"}],"devBrand":"君邑／法邑建設","isBaojia":false,"walkM":437,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04447659946976%2C121.3845089162338&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-58","name":"鴻廣絵青","zone":"待確認","address":"桃園市龜山區長慶一街45巷1號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻廣建設股份有限公司","age":"1年","commonArea":"33.5%","floors":"地上15層、地下4層（使照）","usePlan":"日用品零售業.集合住宅","usageGroup":"residential","a7m":1379,"wqm":1112,"lsm":203,"walkMin":23,"walkNote":"人行路線距 A7 出口 1 約 1,825 公尺（依 80 公尺/分估算約 23 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","閱覽室","健身房","瑜伽教室","廚藝教室","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","yoga","kitchen","meeting"],"sourceUrl":"https://market.591.com.tw/5884225/overview","observedAt":"2026-12-20","units":[{"id":"a7-58-public-1","title":"十一樓兩房車","priceWan":1120.0,"area":29.92,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"11/15樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/20899408.html","crawled":"6 days ago","excludeRes":false,"note":"建坪含車位；來源社區字形為鴻廣絵青、地址長慶一街45巷；有效期至2027-01-11。"}],"devBrand":"鴻廣建設（寶佳機構）","isBaojia":true,"walkM":1825,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05357543489239%2C121.383985101126&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-59","name":"協勝玉子園","zone":"待確認","address":"桃園市龜山區樂學路478號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"協勝建設股份有限公司","age":"5","commonArea":"31~32%","floors":"地上15層、地下3層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業","usageGroup":"residential","a7m":1356,"wqm":1129,"lsm":142,"walkMin":22,"walkNote":"人行路線距 A7 出口 1 約 1,729 公尺（依 80 公尺/分估算約 22 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","健身房","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden"],"sourceUrl":"https://market.591.com.tw/101489/overview","observedAt":"2026-12-20","units":[{"id":"a7-59-public-1","title":"十樓兩房車","priceWan":1458.0,"area":33.08,"layout":"2房1廳1衛","rooms":2,"baths":1.0,"floor":"10/14樓","floorTypes":["mid"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21324390.html","crawled":"3 weeks ago","excludeRes":false,"note":"建坪含車位；原標題稱2+1房，依格局欄保留2房；有效期至2027-01-25。"}],"devBrand":"協勝建設（寶佳機構）","isBaojia":true,"walkM":1729,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05329%2C121.38335&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-60","name":"友文化","zone":"中心商業區","address":"桃園市龜山區文化二路257號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"合遠建設股份有限公司","age":"4","commonArea":"31.9%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":882,"wqm":1260,"lsm":821,"walkMin":17,"walkNote":"人行路線距 A7 出口 1 約 1,328 公尺（依 80 公尺/分估算約 17 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","健身房","親子遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids"],"sourceUrl":"https://market.591.com.tw/102086/overview","observedAt":"2026-12-20","units":[{"id":"a7-60-public-1","title":"十二樓三房車","priceWan":1680.0,"area":43.55,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"12/15樓","floorTypes":["mid"],"parking":"unknown","parkingText":"坡道機械式","source":"樂屋網","url":"https://community.rakuya.com.tw/43361/sell/info?ehid=0008a334234943e&from=communityInfoSell&func=ListComtyRecom","crawled":"last week","excludeRes":false,"note":"來源社區名合遠友文化；建坪含車位5.67坪；原欄另列2陽台；刊登2026-05-26。"},{"id":"a7-60-public-2","title":"五樓三房車","priceWan":2099.0,"area":49.75,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"5/15樓","floorTypes":["low"],"parking":"flat","parkingText":"平面式7.79坪","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21321583.html","crawled":"3 weeks ago","excludeRes":false,"note":"來源社區名友文化；建坪含車位，已含車位售價；原欄另列2陽台；有效期至2027-01-24。"}],"devBrand":"合遠建設（寶佳機構）","isBaojia":true,"walkM":1328,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04591666593154%2C121.3783624668453&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-61","name":"鴻廣新A7","zone":"文青國小","address":"桃園市龜山區樂善二路518號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻廣建設股份有限公司","age":"4","commonArea":"32%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、一般零售業","usageGroup":"residential","a7m":572,"wqm":514,"lsm":710,"walkMin":7,"walkNote":"人行路線距 A7 出口 1 約 598 公尺（依 80 公尺/分估算約 7 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","閱覽室","健身房","瑜伽教室","廚藝教室","信箱區","Lounge Bar","兒童遊戲區","K書中心","練琴室","戶外遊戲區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","yoga","kitchen"],"sourceUrl":"https://market.591.com.tw/50421/overview","observedAt":"2026-12-20","units":[{"id":"a7-61-public-1","title":"二樓三房車","priceWan":1780.0,"area":43.75,"layout":"3房2廳2衛","rooms":3,"baths":2.0,"floor":"2/15樓","floorTypes":["low"],"parking":"unknown","parkingText":"坡道機械1個","source":"信義房屋","url":"https://www.sinyi.com.tw/buy/house/2067BG?breadcrumb=mrt","crawled":"last month","excludeRes":false,"note":"來源編號2067BG，原開1898萬、顯示降為1780萬；停車空間含公設6.8坪，車位價155萬。"}],"devBrand":"鴻廣建設（寶佳機構）","isBaojia":true,"walkM":598,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04638064534386%2C121.3858123840957&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-62","name":"富御捷境","zone":"文青國小","address":"桃園市龜山區牛角坡路252號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和峻建設股份有限公司","age":"5","commonArea":"31.5%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業","usageGroup":"residential","a7m":518,"wqm":320,"lsm":899,"walkMin":9,"walkNote":"Google Maps 實測距機捷 A7 出口 1 步行約 9 分（626m）；文青國中小步行約 5 分（390m）","rawFacilities":["接待大廳","健身房","瑜伽教室","兒童遊戲區","撞球室","咖啡輕食區","戲水池"],"amenityTags":["lobby","gym","kids","yoga","sports"],"sourceUrl":"https://market.591.com.tw/35828/overview","observedAt":"2026-12-20","units":[{"id":"AA1072771","title":"露台三房平車（專案推薦紀錄）","priceWan":2598,"area":47.47,"layout":"3房2廳2衛","rooms":3,"baths":2,"floor":"15/15樓","floorTypes":["high","top"],"parking":"flat","parkingText":"B1坡道平面車位（9.33坪）","source":"永慶泳畯建檔","url":"","crawled":"2026-07","excludeRes":false,"note":"露台約7坪未列權狀面積，使用權與規約須確認；價格須複核最新狀態。"},{"id":"a7-62-public-1","title":"七樓兩房車","priceWan":1388.0,"area":35.54,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"7/14樓","floorTypes":["mid"],"parking":"unknown","parkingText":"昇降機械式","source":"樂屋網","url":"https://community.rakuya.com.tw/43365/sell/info?ehid=0c4838366568503&from=communityInfoSell&func=ListComtyRecom","crawled":"today","excludeRes":false,"note":"建坪含車位6.686坪；總價是否含車位未核實；刊登日期2026-12-19。"}],"devBrand":"和峻建設（寶佳機構）","isBaojia":true,"walkM":626,"walkSource":"Google Maps 實測","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.0449147%2C121.3881992&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-63","name":"維特魯威","zone":"文青國小","address":"桃園市龜山區文桃路489號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"法邑建設有限公司","age":"1年","commonArea":"33.4~33.4%","floors":"地上28層、地下5層（使照）","usePlan":"集合住宅、日用品零售或服務業兼一般零售或服務業等.","usageGroup":"residential","a7m":816,"wqm":270,"lsm":822,"walkMin":13,"walkNote":"人行路線距 A7 出口 1 約 1,071 公尺（依 80 公尺/分估算約 13 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","閱覽室","健身房","兒童遊戲區"],"amenityTags":["lobby","gym","lounge","reading","kids"],"sourceUrl":"https://market.591.com.tw/5855857/overview","observedAt":"2026-12-20","units":[{"id":"a7-63-public-1","title":"二十五樓四房車","priceWan":2488.0,"area":61.35,"layout":"4房2廳2衛","rooms":4,"baths":2.0,"floor":"25/28樓","floorTypes":["high"],"parking":"unknown","parkingText":"未核實","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21261941.html","crawled":"last month","excludeRes":false,"note":"建坪含車位；原欄另列1陽台；有效期至2027-01-14。"},{"id":"a7-63-public-2","title":"十五樓兩房車","priceWan":1988.0,"area":43.4,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"15/28樓","floorTypes":["high"],"parking":"flat","parkingText":"平面式13.62坪","source":"591售屋","url":"https://sale.591.com.tw/home/house/detail/2/21392074.html","crawled":"2 days ago","excludeRes":false,"note":"建坪含車位，已含車位售價；原欄另列2陽台；有效期至2027-02-06。"}],"devBrand":"君邑／法邑建設","isBaojia":false,"walkM":1071,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04770770333857%2C121.3892794068088&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-64","name":"頤昌澄岳","zone":"樂善國小","address":"桃園市龜山區樂學二路52號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"頤昌建設股份有限公司","age":"2年","commonArea":"33%","floors":"地上15層、地下4層（使照）","usePlan":"G3一般零售業、H2集合住宅","usageGroup":"residential","a7m":1041,"wqm":861,"lsm":226,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,296 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","健身房","信箱區","餐飲空間"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading"],"sourceUrl":"https://market.591.com.tw/5854671/overview","observedAt":"2026-12-20","units":[{"id":"a7-64-public-1","title":"兩房車（樓層待核實）","priceWan":1498.0,"area":32.43,"layout":"2房2廳1衛","rooms":2,"baths":1.0,"floor":"未核實","floorTypes":[],"parking":"unknown","parkingText":"未核實","source":"好房網","url":"https://buy.housefun.com.tw/buy/building/91506","crawled":"6 months ago","excludeRes":false,"note":"本社區待售欄具名頤昌澄岳，標題稱次頂樓、2+1房；未有確切樓層與detail URL，不推算樓層。快取較舊，未核實續售；不得呈現為2026-12-20確認在售。"}],"devBrand":"頤昌建設","isBaojia":false,"walkM":1296,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05053966818311%2C121.3841469999358&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-65","name":"長耀辰","zone":"文青國小","address":"桃園市龜山區善捷段60地號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"長耀國際興業有限公司","age":"","commonArea":"官方35.72%；591列35%，待依戶別與契約核對","floors":"地上29層住宅／28層商辦、地下7層","usePlan":"520戶住宅、530戶事務所、13戶店面；分區：中心商業區","usageGroup":"mixed","a7m":733,"wqm":306,"lsm":780,"walkMin":13,"walkNote":"人行路線距 A7 出口 1 約 1,014 公尺（依 80 公尺/分估算約 13 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","游泳池","健身房","桌球室","親子遊戲區","瑜伽教室","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids","yoga","pool","meeting","sports"],"sourceUrl":"https://www.jsl.com.tw/cases/ttt250193/architecture","observedAt":"2026-12-23","units":[],"devBrand":"長耀建設","isBaojia":false,"walkM":1014,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.047283400389112%2C121.38834776283234&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-66","name":"文森","zone":"體育大學","address":"文青路346號旁","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"興樹建設有限公司（591原案）","age":"","commonArea":"34.88%","floors":"地上13層、地下3層","usePlan":"48戶住宅、2戶店面；分區：第三種住宅區","usageGroup":"residential","a7m":662,"wqm":744,"lsm":1700,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 834 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳"],"amenityTags":["lobby","lounge"],"sourceUrl":"https://www.vrhouse.com.tw/index.php?Itemid=177&cid=1001:vrhouse-buildings&id=598647:2026-10-30-00-43-20-2&option=com_flexicontent&view=item","observedAt":"2026-12-23","units":[],"devBrand":"興樹建設","isBaojia":false,"walkM":834,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.03909542007624%2C121.39156250205534&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-67","name":"英倫花都","zone":"郵政物流","address":"樂捷段246地號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"遠宏開發股份有限公司","age":"","commonArea":"35.5%","floors":"地上15層、地下5層","usePlan":"110戶住宅、0戶事務所、2戶店面","usageGroup":"residential","a7m":1032,"wqm":296,"lsm":1085,"walkMin":17,"walkNote":"人行路線距 A7 出口 1 約 1,372 公尺（依 80 公尺/分估算約 17 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","閱覽室","健身房","兒童遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids"],"sourceUrl":"https://www.jsl.com.tw/cases/nbm250195/nature","observedAt":"2026-12-23","units":[],"devBrand":"遠宏開發","isBaojia":false,"walkM":1372,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.047976710523105%2C121.39249256890679&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-68","name":"詠勝欣文青","zone":"文青國小","address":"樂善二路526號旁","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"詠勝生美有限公司","age":"","commonArea":"35.5%","floors":"地上15層、地下4層","usePlan":"243戶住宅、0戶事務所、0戶店面；分區：第五種住宅區","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","交誼廳","會議室","兒童遊戲區","信箱區","多功能會議室","宅配區","健身瑜伽區"],"amenityTags":["lobby","parcel","gym","lounge","kids","meeting"],"sourceUrl":"https://market.591.com.tw/6619476/overview","observedAt":"2026-12-23","units":[],"devBrand":"詠勝開發／生美","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-69","name":"溫莎堡","zone":"文青國小","address":"桃園市龜山區文桃路447號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"潤隆建設股份有限公司","age":"","commonArea":"34.5%","floors":"地上24層、地下5層（使照）","usePlan":"一般零售業,集合住宅","usageGroup":"residential","a7m":805,"wqm":140,"lsm":962,"walkMin":15,"walkNote":"人行路線距 A7 出口 1 約 1,166 公尺（依 80 公尺/分估算約 15 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","游泳池","健身房","廚藝教室","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","pool","kitchen"],"sourceUrl":"https://twc.jsl.com.tw/","observedAt":"2026-12-23","units":[],"devBrand":"潤隆建設（興富發體系）","isBaojia":false,"walkM":1166,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.046935013135155%2C121.39037831712524&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-70","name":"智匯學","zone":"文青國小","address":"桃園市龜山區牛角坡路31號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"和峻建設股份有限公司","age":"","commonArea":"33.5%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅.日用品零售或服務業兼一般零售或服務業","usageGroup":"residential","a7m":753,"wqm":150,"lsm":934,"walkMin":12,"walkNote":"人行路線距 A7 出口 1 約 967 公尺（依 80 公尺/分估算約 12 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","交誼廳","會議室","閱覽室","視聽室","健身房","信箱區","兒童遊戲區"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","kids","cinema","meeting"],"sourceUrl":"https://market.591.com.tw/5894459/overview","observedAt":"2026-12-23","units":[],"devBrand":"和峻建設（寶佳機構）","isBaojia":true,"walkM":967,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.046719769520426%2C121.38983255925992&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-71","name":"遠雄森嶼","zone":"體育大學","address":"桃園市龜山區善捷段230地號","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"遠雄建設事業股份有限公司","age":"","commonArea":"34.54%","floors":"地上32層、地下7層","usePlan":"1572戶住宅、180戶事務所、1戶店面；分區：中心商業區","usageGroup":"mixed","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","中庭花園","空中花園","會議室","游泳池","健身房","信箱區","曬被區","宅配室"],"amenityTags":["lobby","parcel","gym","garden","sky_garden","pool","meeting","dry"],"sourceUrl":"https://www.farglory-realty.com.tw/buildings/hh10/","observedAt":"2026-12-23","units":[],"devBrand":"遠雄建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-72","name":"富堡菁英滙","zone":"中心商業區","address":"文化一路、樂善二路","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"富堡開發建設","age":"","commonArea":"34.90%","floors":"地上28層／地下5層","usePlan":"住宅、一般事務所、店面；分區：中心商業區","usageGroup":"mixed","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","交誼廳"],"amenityTags":["lobby","lounge"],"sourceUrl":"https://www.leju.com.tw/community/L41613824717c31","observedAt":"2026-12-23","units":[],"devBrand":"富堡開發建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-73","name":"大亮睦粼","zone":"中心商業區","address":"樂善一路、牛角坡路","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"大亮建築股份有限公司","age":"","commonArea":"34.50%","floors":"地上24層／地下6層","usePlan":"住宅、事務所、店面；分區：中心商業區","usageGroup":"mixed","a7m":415,"wqm":406,"lsm":932,"walkMin":7,"walkNote":"人行路線距 A7 出口 1 約 545 公尺（依 80 公尺/分估算約 7 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","空中花園","交誼廳","空中泳池","空中SPA池"],"amenityTags":["lobby","lounge","garden","sky_garden","pool","spa"],"sourceUrl":"https://market.591.com.tw/5974411/overview","observedAt":"2026-12-23","units":[],"devBrand":"大亮建築","isBaojia":false,"walkM":545,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.044695809562466%2C121.3870116298293&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-74","name":"鴻築捷市閱","zone":"文青國小","address":"樂善二路、牛角坡路","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"鴻築建設股份有限公司","age":"","commonArea":"33.96%","floors":"地上15層／地下5層","usePlan":"住宅、店面；分區：住5","usageGroup":"residential","a7m":573,"wqm":204,"lsm":978,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 773 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","中庭花園","空中花園","交誼廳","會議室","閱覽室","健身房","親子遊戲區","兒童遊戲區","瑜伽教室","廚藝教室","信箱區","Lounge Bar"],"amenityTags":["lobby","parcel","gym","lounge","garden","sky_garden","reading","kids","yoga","kitchen","meeting"],"sourceUrl":"https://hongzhu.tw/case-in.php?id=31&type=","observedAt":"2026-12-23","units":[],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":773,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.045331847986887%2C121.38890650664399&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-75","name":"富堡知音滙","zone":"中心商業區","address":"樂善一路、樂善二路口（591基地：樂善二路518號旁）","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"富棠建設","age":"","commonArea":"34.98~35.01%","floors":"地上18層／地下5層","usePlan":"住宅、店面；分區：第五種住宅區","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","中庭花園","交誼廳","健身房","兒童遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids"],"sourceUrl":"https://market.591.com.tw/6618763/overview","observedAt":"2026-12-23","units":[],"devBrand":"富棠建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-76","name":"竹城豐州","zone":"文青國小","address":"桃園市龜山區樂善二路101號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"吉城開發","age":"","commonArea":"33.50%","floors":"地上18層、地下4層（使照）","usePlan":"G3:店舖,H2:集合住宅(附屬公共服務空間)","usageGroup":"residential","a7m":802,"wqm":926,"lsm":497,"walkMin":12,"walkNote":"人行路線距 A7 出口 1 約 938 公尺（依 80 公尺/分估算約 12 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","健身房","兒童遊戲區","信箱區","兒童廁所","休憩區","宅配室","交誼閱覽室"],"amenityTags":["lobby","parcel","gym","lounge","reading","kids"],"sourceUrl":"https://www.leju.com.tw/community/L96913934009cec","observedAt":"2026-12-23","units":[],"devBrand":"竹城機構（吉城開發）","isBaojia":false,"walkM":938,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.047724360306063%2C121.38193701774198&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-77","name":"大華昇耕","zone":"文青國小","address":"桃園市龜山區文化二路466號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大華建設","age":"","commonArea":"33.80%","floors":"地上15層、地下5層（使照）","usePlan":"集合住宅.日用品零售業","usageGroup":"residential","a7m":846,"wqm":954,"lsm":461,"walkMin":13,"walkNote":"人行路線距 A7 出口 1 約 1,062 公尺（依 80 公尺/分估算約 13 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","健身房","瑜伽教室","信箱區"],"amenityTags":["lobby","parcel","gym","yoga"],"sourceUrl":"https://www.leju.com.tw/community/L80c140273fdc61","observedAt":"2026-12-23","units":[],"devBrand":"大華建設","isBaojia":false,"walkM":1062,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.048085939103018%2C121.3817597472638&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-78","name":"富來舞綻","zone":"文青國小","address":"桃園市龜山區樂善三路177號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"富來建設","age":"","commonArea":"33.50%","floors":"地上15層、地下4層（使照）","usePlan":"集合住宅、一般零售業","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","中庭花園","交誼廳","健身房","親子遊戲區","信箱區"],"amenityTags":["lobby","parcel","gym","lounge","garden","kids"],"sourceUrl":"https://www.leju.com.tw/community/L2d4137923df191","observedAt":"2026-12-23","units":[],"devBrand":"富來建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-79","name":"竹城中州","zone":"文青國小","address":"桃園市龜山區文化二路506號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"竹泰建設","age":"","commonArea":"33.50%","floors":"地上14層、地下4層（使照）","usePlan":"H2:集合住宅","usageGroup":"residential","a7m":851,"wqm":932,"lsm":437,"walkMin":14,"walkNote":"人行路線距 A7 出口 1 約 1,095 公尺（依 80 公尺/分估算約 14 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","交誼廳","信箱區"],"amenityTags":["lobby","parcel","lounge"],"sourceUrl":"https://www.leju.com.tw/community/L96d139756b9d08","observedAt":"2026-12-23","units":[],"devBrand":"竹城機構（竹泰建設）","isBaojia":false,"walkM":1095,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04825675710693%2C121.38203777326737&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-80","name":"知森堂森上","zone":"文青國小","address":"桃園市龜山區華亞三路199巷17號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大頂建設、知森堂機構","age":"","commonArea":"34.80%","floors":"地上14層、地下4層（使照）","usePlan":"集合住宅.日用品零售業","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","空中花園","健身房","兒童遊戲區","信箱區","宅配室"],"amenityTags":["lobby","parcel","gym","garden","sky_garden","kids"],"sourceUrl":"https://www.leju.com.tw/community/L886149341a1a7b","observedAt":"2026-12-23","units":[],"devBrand":"大頂建設／知森堂","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-81","name":"允將大聚","zone":"中心商業區","address":"樂善一路297號（其他入口門牌範圍待核）","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"允將建設","age":"","commonArea":"34.50%","floors":"地上31層／地下6層","usePlan":"住宅、店面、事務所／工商服務用途待使照逐層核對；分區：中心商業區","usageGroup":"mixed","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["接待大廳","中庭花園","交誼廳","閱覽室","視聽室","健身房","廚藝教室","信箱區","圖書館","兒童圖書室"],"amenityTags":["lobby","parcel","gym","lounge","garden","reading","kitchen","cinema"],"sourceUrl":"https://www.leju.com.tw/community/Le2f110906a349f","observedAt":"2026-12-23","units":[],"devBrand":"允將建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-82","name":"鴻廣麴町","zone":"樂善國小","address":"樂捷段95","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"鴻廣建設","age":"","commonArea":"33.5%","floors":"地上15層、地下5層","usePlan":"住宅及店面；未見事務所用途記載","usageGroup":"residential","a7m":1556,"wqm":1305,"lsm":326,"walkMin":25,"walkNote":"人行路線距 A7 出口 1 約 1,969 公尺（依 80 公尺/分估算約 25 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待","閱覽","健身","信箱區"],"amenityTags":["lobby","parcel","gym","reading"],"sourceUrl":"https://www.dream-house.com.tw/new-build/taoyuan/guishan/286","observedAt":"2026-12-23","units":[],"devBrand":"鴻廣建設（寶佳機構）","isBaojia":true,"walkM":1969,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.055061610522184%2C121.38297069159454&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-83","name":"樂捷綻","zone":"樂善國小","address":"樂學路／長慶一街","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"佳峻建設股份有限公司","age":"","commonArea":"33.5%","floors":"地上15層、地下4層","usePlan":"住宅及店面；未見事務所用途記載","usageGroup":"residential","a7m":1278,"wqm":1050,"lsm":114,"walkMin":20,"walkNote":"人行路線距 A7 出口 1 約 1,638 公尺（依 80 公尺/分估算約 20 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["大廳","中庭","交誼","健身及包裹區"],"amenityTags":["lobby","parcel","gym","lounge"],"sourceUrl":"https://newhouse.591.com.tw/139606/detail","observedAt":"2026-12-23","units":[],"devBrand":"佳峻建設（寶佳機構）","isBaojia":true,"walkM":1638,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.052640074168202%2C121.38373622192105&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-84","name":"公園A+","zone":"樂善國小","address":"樂學路／樂學路622巷","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"佳峻建設","age":"","commonArea":"33.5%","floors":"地上14層、地下4層","usePlan":"住宅及店面；未見事務所用途記載","usageGroup":"residential","a7m":1677,"wqm":1414,"lsm":445,"walkMin":26,"walkNote":"人行路線距 A7 出口 1 約 2,107 公尺（依 80 公尺/分估算約 26 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待大廳","健身","信箱","多功能交誼空間"],"amenityTags":["lobby","gym","lounge"],"sourceUrl":"https://newhouse.591.com.tw/141971/detail","observedAt":"2026-12-23","units":[],"devBrand":"佳峻建設（寶佳機構）","isBaojia":true,"walkM":2107,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.056135%2C121.382756&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-85","name":"豐邑Green iN","zone":"樂善國小","address":"桃園市龜山區樂學路680號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"豐邑建設","age":"","commonArea":"34.46%","floors":"地上26層、地下4層（使照）","usePlan":"集合住宅","usageGroup":"residential","a7m":1701,"wqm":1411,"lsm":480,"walkMin":27,"walkNote":"人行路線距 A7 出口 1 約 2,170 公尺（依 80 公尺/分估算約 27 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待","健身","瑜伽","會議／家教","多功能交誼空間"],"amenityTags":["lobby","gym","lounge"],"sourceUrl":"https://data.fong-yi.com.tw/sales/images/e73/e73.pdf","observedAt":"2026-12-23","units":[],"devBrand":"豐邑建設","isBaojia":false,"walkM":2170,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.056424029360898%2C121.38329208595266&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-86","name":"鴻築玥","zone":"樂善國小","address":"桃園市龜山區文達路233號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"鴻築建設","age":"","commonArea":"33.5%","floors":"地上15層、地下5層（使照）","usePlan":"集合住宅.日用品零售業兼一般零售業","usageGroup":"residential","a7m":1018,"wqm":787,"lsm":295,"walkMin":16,"walkNote":"人行路線距 A7 出口 1 約 1,272 公尺（依 80 公尺/分估算約 16 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["大廳","交誼","健身","家教室","共享工作室"],"amenityTags":["lobby","gym","lounge","reading"],"sourceUrl":"https://hongzhu.tw/case-in.php?id=27&type=","observedAt":"2026-12-23","units":[],"devBrand":"鴻築建設（寶佳機構）","isBaojia":true,"walkM":1272,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.050388899694678%2C121.38495814997127&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-87","name":"合展家禾","zone":"樂善國小","address":"桃園市龜山區樂學路500號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"合展建設","age":"","commonArea":"33.11%","floors":"地上15層、地下4層","usePlan":"住宅及店面；未見事務所用途記載","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":["大廳","中庭","空中花園","交誼","會議","健身","兒童","瑜伽","信箱","家教空間"],"amenityTags":["lobby","gym","lounge","garden","sky_garden"],"sourceUrl":"https://www.hokan-archi.com.tw/projects_detail.php?id=79","observedAt":"2026-12-23","units":[],"devBrand":"合展建設（寶佳機構）","isBaojia":true,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"a7-88","name":"大華開朗","zone":"樂善國小","address":"長慶一街／長慶二街","info":"","stage":"presale","stageLabel":"預售／潛銷","developer":"大華建設股份有限公司","age":"","commonArea":"約34.2%","floors":"地上15層、地下4層","usePlan":"住宅及店面；未見事務所用途記載","usageGroup":"residential","a7m":1409,"wqm":1072,"lsm":317,"walkMin":24,"walkNote":"人行路線距 A7 出口 1 約 1,951 公尺（依 80 公尺/分估算約 24 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["接待","交誼","健身空間"],"amenityTags":["lobby","gym","lounge"],"sourceUrl":"https://www.delpha.com.tw/case/house037","observedAt":"2026-12-23","units":[],"devBrand":"大華建設","isBaojia":false,"walkM":1951,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.05391827027953%2C121.38520703867559&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-89","name":"大頂森木","zone":"樂善國小","address":"桃園市龜山區文桃路192號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"大頂建設","age":"","commonArea":"34.8%","floors":"地上15層、地下4層","usePlan":"平台總戶數281；住宅／店面精確組成待核","usageGroup":"residential","a7m":1199,"wqm":516,"lsm":1481,"walkMin":20,"walkNote":"人行路線距 A7 出口 1 約 1,638 公尺（依 80 公尺/分估算約 20 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":[],"amenityTags":[],"sourceUrl":"https://www.leju.com.tw/community/Le18139359af1d1","observedAt":"2026-12-23","units":[],"devBrand":"大頂建設／知森堂","isBaojia":false,"walkM":1638,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04628827976222%2C121.3959558477483&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-90","name":"頤昌筑岳","zone":"文青國小","address":"桃園市龜山區牛角坡路101號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"頤叡建設","age":"","commonArea":"33.5%","floors":"地上15層、地下4層（使照）","usePlan":"G3一般零售業、H2集合住宅","usageGroup":"residential","a7m":619,"wqm":131,"lsm":1037,"walkMin":10,"walkNote":"人行路線距 A7 出口 1 約 803 公尺（依 80 公尺/分估算約 10 分鐘；實際仍依紅綠燈與出口為準）","rawFacilities":["大廳","交誼","會議","閱覽","健身","兒童","廚藝","打擊","鋼琴","飛鏢空間"],"amenityTags":["lobby","gym","lounge","reading"],"sourceUrl":"https://market.591.com.tw/5935816/overview","observedAt":"2026-12-23","units":[],"devBrand":"頤昌機構（頤叡建設）","isBaojia":false,"walkM":803,"walkSource":"OSM 人行路線","walkUrl":"https://www.google.com/maps/dir/?api=1&origin=25.04525755543022%2C121.3896991012145&destination=25.0414649%2C121.3851487&travelmode=walking&hl=zh-TW","walkFlag":""},{"id":"a7-91","name":"樂善妍","zone":"樂善國小","address":"桃園市龜山區文康街15號","info":"","stage":"existing","stageLabel":"成屋／已領使照","developer":"緯華建設","age":"","commonArea":"33%","floors":"地上8層，地下層數待核","usePlan":"戶數25；住宅／店面組成待核","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"","rawFacilities":[],"amenityTags":[],"sourceUrl":"https://www.leju.com.tw/community/Lb52106028e3ea0?mode=buy","observedAt":"2026-12-23","units":[],"devBrand":"緯華建設","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""},{"id":"web-manman","name":"曼曼金硯","zone":"文青國小","address":"桃園市龜山區文桃路267號","info":"6戶純住家連棟透天・0%無公設","stage":"presale","stageLabel":"預售／網路補入","developer":"","age":"預售","commonArea":"0%（無公設）","floors":"地上4層","usePlan":"純住家（連棟透天）","usageGroup":"residential","a7m":null,"wqm":null,"lsm":null,"walkMin":null,"walkNote":"2026-12-23 公開搜尋補入，距離與最新銷況待實測","rawFacilities":["無公設（連棟透天）"],"amenityTags":[],"sourceUrl":"https://www.leju.com.tw/","observedAt":"2026-12-23","units":[],"devBrand":"建商待補","isBaojia":false,"walkM":null,"walkSource":"","walkUrl":"","walkFlag":""}];
+const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":"鴻築建設（寶佳機構）","count":6,"isBaojia":true},{"name":"遠雄建設","count":5,"isBaojia":false},{"name":"大亮建築","count":4,"isBaojia":false},{"name":"合遠建設（寶佳機構）","count":3,"isBaojia":true},{"name":"大華建設","count":3,"isBaojia":false},{"name":"竹城機構","count":3,"isBaojia":false},{"name":"頤昌建設","count":3,"isBaojia":false},{"name":"鴻廣建設（寶佳機構）","count":3,"isBaojia":true},{"name":"佳峻建設（寶佳機構）","count":2,"isBaojia":true},{"name":"佳晟建設（寶佳機構）","count":2,"isBaojia":true},{"name":"允將建設","count":2,"isBaojia":false},{"name":"君邑／法邑建設","count":2,"isBaojia":false},{"name":"和峻建設（寶佳機構）","count":2,"isBaojia":true},{"name":"和發建設（寶佳機構）","count":2,"isBaojia":true},{"name":"和耀建設（寶佳機構）","count":2,"isBaojia":true},{"name":"大頂建設／知森堂","count":2,"isBaojia":false},{"name":"新潤機構","count":2,"isBaojia":false},{"name":"興富發建設","count":2,"isBaojia":false},{"name":"詠勝開發／生美","count":2,"isBaojia":false},{"name":"豐邑建設","count":2,"isBaojia":false},{"name":"鴻承建設（寶佳機構）","count":2,"isBaojia":true},{"name":"允泰開發","count":1,"isBaojia":false},{"name":"協勝建設（寶佳機構）","count":1,"isBaojia":true},{"name":"合展建設（寶佳機構）","count":1,"isBaojia":true},{"name":"合謙建設（寶佳機構）","count":1,"isBaojia":true},{"name":"名軒開發（麗寶體系）","count":1,"isBaojia":false},{"name":"君邑／君悅建設","count":1,"isBaojia":false},{"name":"和境建設（寶佳機構）","count":1,"isBaojia":true},{"name":"和洲建設（寶佳機構）","count":1,"isBaojia":true},{"name":"富來建設","count":1,"isBaojia":false},{"name":"富堡開發建設","count":1,"isBaojia":false},{"name":"富棠建設","count":1,"isBaojia":false},{"name":"建商待補","count":1,"isBaojia":false},{"name":"櫻花建設（寶佳機構）","count":1,"isBaojia":true},{"name":"欣巴巴事業","count":1,"isBaojia":false},{"name":"潤隆建設（興富發體系）","count":1,"isBaojia":false},{"name":"皇普建設（寶佳機構）","count":1,"isBaojia":true},{"name":"皇翔建設","count":1,"isBaojia":false},{"name":"禾聯集團","count":1,"isBaojia":false},{"name":"竹城機構（吉城開發）","count":1,"isBaojia":false},{"name":"竹城機構（竹泰建設）","count":1,"isBaojia":false},{"name":"緯華建設","count":1,"isBaojia":false},{"name":"群泰開發","count":1,"isBaojia":false},{"name":"聯宏開發","count":1,"isBaojia":false},{"name":"興樹建設","count":1,"isBaojia":false},{"name":"遠宏開發","count":1,"isBaojia":false},{"name":"長耀建設","count":1,"isBaojia":false},{"name":"隆陞建設","count":1,"isBaojia":false},{"name":"頤昌機構（頤叡建設）","count":1,"isBaojia":false},{"name":"麗寶建設","count":1,"isBaojia":false}];
+
+    const DEFAULT_STATE = {
+      query: "",
+      stage: "all", // all | existing | presale
+      amenityMode: "any", // any | all
+      amenities: [],
+      zones: [],
+      metroMaxM: null, // null | 500 | 1000 | 1500
+      nearSchool: null, // null | 'wq' | 'ls'
+      onlyListed: false,
+      priceMax: 4000,
+      rooms: [],
+      needDoubleBath: false,
+      floor: "any", // any | low | mid | high | top
+      usages: ["residential", "mixed", "unknown"],
+      baojiaMode: "all", // all | exclude | only
+      devs: [],
+      limit: 20,
+      favorites: [] // items: {key, label, sub}
+    };
+
+    const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const saved = localStorage.getItem("a7_v2_favs");
+      if (saved) state.favorites = JSON.parse(saved);
+    } catch (e) {}
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function escAttr(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function copyTextSafe(txt, okMsg) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(okMsg || "已複製連結");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(okMsg || "已複製連結");
+        } catch (err) {
+          window.prompt("請手動複製此連結：", txt);
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function toggle(arr, v) {
+      const i = arr.indexOf(v);
+      if (i === -1) arr.push(v); else arr.splice(i, 1);
+    }
+
+    function hasUnitFilter() {
+      return state.priceMax < 4000 || state.rooms.length > 0 || state.needDoubleBath || state.floor !== "any";
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      const useUnit = hasUnitFilter();
+      const out = [];
+      let totalUnits = 0;
+
+      for (const c of COMMUNITIES) {
+        if (state.stage !== "all" && c.stage !== state.stage) continue;
+        if (q && !(c.name.toLowerCase().includes(q) || (c.address || "").toLowerCase().includes(q) || (c.developer || "").toLowerCase().includes(q))) continue;
+        if (state.zones.length && !state.zones.includes(c.zone)) continue;
+        if (state.usages.length && !state.usages.includes(c.usageGroup)) continue;
+        if (state.baojiaMode === "exclude" && c.isBaojia) continue;
+        if (state.baojiaMode === "only" && !c.isBaojia) continue;
+        if (state.devs.length && !state.devs.includes(c.devBrand)) continue;
+
+        if (state.amenities.length) {
+          const hit = state.amenityMode === "all"
+            ? state.amenities.every(a => c.amenityTags.includes(a))
+            : state.amenities.some(a => c.amenityTags.includes(a));
+          if (!hit) continue;
+        }
+
+        if (state.metroMaxM != null) {
+          if (c.walkM == null || c.walkM > state.metroMaxM) continue;
+        }
+        if (state.nearSchool === "wq" && (c.wqm == null || c.wqm > 800)) continue;
+        if (state.nearSchool === "ls" && (c.lsm == null || c.lsm > 800)) continue;
+
+        const matchedUnits = (c.units || []).filter(u => {
+          if (state.priceMax < 4000 && (u.priceWan == null || u.priceWan > state.priceMax)) return false;
+          if (state.rooms.length) {
+            if (u.rooms == null) return false;
+            const ok = state.rooms.some(r => (r === 4 ? u.rooms >= 4 : u.rooms === r));
+            if (!ok) return false;
+          }
+          if (state.needDoubleBath && (u.baths == null || u.baths < 2)) return false;
+          if (state.floor !== "any" && !(u.floorTypes || []).includes(state.floor)) return false;
+          return true;
+        });
+
+        if ((state.onlyListed || useUnit) && matchedUnits.length === 0) continue;
+
+        out.push({ c, units: matchedUnits });
+        totalUnits += matchedUnits.length;
+      }
+
+      // Sort: communities with more matched units first, then closer to A7
+      out.sort((a, b) => {
+        const du = b.units.length - a.units.length;
+        if (du !== 0) return du;
+        const am = a.c.walkM ?? 99999;
+        const bm = b.c.walkM ?? 99999;
+        return am - bm;
+      });
+
+      return { out, totalUnits };
+    }
+
+    function makeChip(label, selected, onClick) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (selected ? " selected" : "");
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(selected));
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    function renderFilters() {
+      document.querySelectorAll("[data-stage]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stage === state.stage);
+      });
+      document.querySelectorAll("[data-match-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.matchMode === state.amenityMode);
+      });
+
+      const amEl = document.getElementById("amenityChips");
+      amEl.innerHTML = "";
+      AMENITY_OPTIONS.forEach(opt => {
+        amEl.appendChild(makeChip(opt.label, state.amenities.includes(opt.id), () => {
+          toggle(state.amenities, opt.id); state.limit = 20; render();
+        }));
+      });
+
+      const zEl = document.getElementById("zoneChips");
+      zEl.innerHTML = "";
+      ZONES.forEach(z => {
+        zEl.appendChild(makeChip(z, state.zones.includes(z), () => {
+          toggle(state.zones, z); state.limit = 20; render();
+        }));
+      });
+
+      const mEl = document.getElementById("metroChips");
+      mEl.innerHTML = "";
+      [{v:null,l:"不限"}, {v:400,l:"400m 內（約 5 分）"}, {v:800,l:"800m 內（約 10 分）"}, {v:1200,l:"1.2km 內（約 15 分）"}, {v:1600,l:"1.6km 內（約 20 分）"}].forEach(o => {
+        mEl.appendChild(makeChip(o.l, state.metroMaxM === o.v, () => {
+          state.metroMaxM = o.v; state.limit = 20; render();
+        }));
+      });
+
+      const sEl = document.getElementById("schoolChips");
+      sEl.innerHTML = "";
+      [{v:null,l:"不限"}, {v:"wq",l:"文青國中小 800m 內"}, {v:"ls",l:"樂善國小 800m 內"}].forEach(o => {
+        sEl.appendChild(makeChip(o.l, state.nearSchool === o.v, () => {
+          state.nearSchool = o.v; state.limit = 20; render();
+        }));
+      });
+
+      const olEl = document.getElementById("onlyListedWrap");
+      olEl.innerHTML = "";
+      olEl.appendChild(makeChip("只看有在售刊登樣本", state.onlyListed, () => {
+        state.onlyListed = !state.onlyListed; state.limit = 20; render();
+      }));
+
+      document.getElementById("priceRange").value = String(state.priceMax);
+      document.getElementById("priceLabel").textContent = state.priceMax >= 4000 ? "不限" : `${state.priceMax.toLocaleString()} 萬內`;
+      const pq = document.getElementById("priceQuickChips");
+      pq.innerHTML = "";
+      [{v:1500,l:"1,500 萬內"}, {v:2000,l:"2,000 萬內"}, {v:2600,l:"2,600 萬內"}, {v:4000,l:"不限"}].forEach(o => {
+        pq.appendChild(makeChip(o.l, state.priceMax === o.v, () => {
+          state.priceMax = o.v; state.limit = 20; render();
+        }));
+      });
+
+      const rEl = document.getElementById("roomChips");
+      rEl.innerHTML = "";
+      [{v:1,l:"1 房"}, {v:2,l:"2 房"}, {v:3,l:"3 房"}, {v:4,l:"4 房+"}].forEach(o => {
+        rEl.appendChild(makeChip(o.l, state.rooms.includes(o.v), () => {
+          toggle(state.rooms, o.v); state.limit = 20; render();
+        }));
+      });
+
+      const bfEl = document.getElementById("bathFloorChips");
+      bfEl.innerHTML = "";
+      bfEl.appendChild(makeChip("雙衛浴以上", state.needDoubleBath, () => {
+        state.needDoubleBath = !state.needDoubleBath; state.limit = 20; render();
+      }));
+      [{v:"low",l:"低樓層"}, {v:"mid",l:"中樓層"}, {v:"high",l:"高樓層(13F+)"}, {v:"top",l:"頂樓"}].forEach(o => {
+        bfEl.appendChild(makeChip(o.l, state.floor === o.v, () => {
+          state.floor = state.floor === o.v ? "any" : o.v; state.limit = 20; render();
+        }));
+      });
+
+      const uEl = document.getElementById("usageChips");
+      uEl.innerHTML = "";
+      [{v:"residential",l:"純住宅"}, {v:"mixed",l:"住商用／複合"}, {v:"unknown",l:"用途待核"}].forEach(o => {
+        uEl.appendChild(makeChip(o.l, state.usages.includes(o.v), () => {
+          toggle(state.usages, o.v);
+          if (!state.usages.length) state.usages = ["residential", "mixed", "unknown"];
+          state.limit = 20; render();
+        }));
+      });
+
+      const bjEl = document.getElementById("baojiaChips");
+      bjEl.innerHTML = "";
+      [{v:"all",l:"不限"}, {v:"exclude",l:"排除寶佳機構"}, {v:"only",l:"只看寶佳機構"}].forEach(o => {
+        bjEl.appendChild(makeChip(o.l, state.baojiaMode === o.v, () => {
+          state.baojiaMode = o.v; state.limit = 20; render();
+        }));
+      });
+
+      const dEl = document.getElementById("devChips");
+      dEl.innerHTML = "";
+      DEV_OPTIONS.forEach(o => {
+        dEl.appendChild(makeChip(`${o.name} (${o.count})`, state.devs.includes(o.name), () => {
+          toggle(state.devs, o.name); state.limit = 20; render();
+        }));
+      });
+
+      // Counters
+      const c1 = state.amenities.length;
+      const c2 = state.zones.length + (state.metroMaxM ? 1 : 0) + (state.nearSchool ? 1 : 0);
+      const c3 = (state.onlyListed ? 1 : 0) + (state.priceMax < 4000 ? 1 : 0) + state.rooms.length + (state.needDoubleBath ? 1 : 0) + (state.floor !== "any" ? 1 : 0);
+      const c4 = (state.baojiaMode !== "all" ? 1 : 0) + state.devs.length;
+      for (const [id, n] of [["step1Count", c1], ["step2Count", c2], ["step3Count", c3], ["step4Count", c4]]) {
+        const node = document.getElementById(id);
+        node.textContent = String(n);
+        node.hidden = n === 0;
+      }
+    }
+
+    function renderActiveBar() {
+      const bar = document.getElementById("activeBar");
+      bar.innerHTML = "";
+      const pills = [];
+      state.amenities.forEach(a => pills.push({ l: `公設：${AMENITY_MAP[a]}`, rm: () => { state.amenities = state.amenities.filter(x => x !== a); render(); } }));
+      state.zones.forEach(z => pills.push({ l: z, rm: () => { state.zones = state.zones.filter(x => x !== z); render(); } }));
+      if (state.metroMaxM) pills.push({ l: `走路距 A7 ${state.metroMaxM}m 內`, rm: () => { state.metroMaxM = null; render(); } });
+      if (state.nearSchool) pills.push({ l: state.nearSchool === "wq" ? "近文青國中小" : "近樂善國小", rm: () => { state.nearSchool = null; render(); } });
+      if (state.onlyListed) pills.push({ l: "僅看有在售樣本", rm: () => { state.onlyListed = false; render(); } });
+      if (state.priceMax < 4000) pills.push({ l: `${state.priceMax.toLocaleString()} 萬內`, rm: () => { state.priceMax = 4000; render(); } });
+      state.rooms.forEach(r => pills.push({ l: r === 4 ? "4 房+" : `${r} 房`, rm: () => { state.rooms = state.rooms.filter(x => x !== r); render(); } }));
+      if (state.needDoubleBath) pills.push({ l: "雙衛浴以上", rm: () => { state.needDoubleBath = false; render(); } });
+      if (state.floor !== "any") pills.push({ l: `樓層：${state.floor}`, rm: () => { state.floor = "any"; render(); } });
+      if (state.baojiaMode === "exclude") pills.push({ l: "排除寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
+      if (state.baojiaMode === "only") pills.push({ l: "只看寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
+      state.devs.forEach(d => pills.push({ l: `建商：${d}`, rm: () => { state.devs = state.devs.filter(x => x !== d); render(); } }));
+      bar.hidden = !pills.length;
+      pills.forEach(p => {
+        const s = document.createElement("span");
+        s.className = "active-pill";
+        s.textContent = p.l + " ";
+        const x = document.createElement("button");
+        x.type = "button";
+        x.textContent = "×";
+        x.addEventListener("click", p.rm);
+        s.appendChild(x);
+        bar.appendChild(s);
+      });
+    }
+
+    function isFav(key) {
+      return state.favorites.some(f => f.key === key);
+    }
+
+    function toggleFav(item) {
+      const idx = state.favorites.findIndex(f => f.key === item.key);
+      if (idx === -1) state.favorites.push(item);
+      else state.favorites.splice(idx, 1);
+      try { localStorage.setItem("a7_v2_favs", JSON.stringify(state.favorites)); } catch (e) {}
+      renderFavCounts();
+      renderResults();
+    }
+
+    function renderFavCounts() {
+      const n = state.favorites.length;
+      document.getElementById("favCount").textContent = String(n);
+      document.getElementById("mobileFavCount").textContent = String(n);
+    }
+
+    function renderResults() {
+      const { out, totalUnits } = getFiltered();
+      document.getElementById("resultsSummary").innerHTML =
+        `符合 <span>${out.length}</span> 個社區・<span>${totalUnits}</span> 筆刊登樣本`;
+      document.getElementById("mobileSummary").textContent =
+        `${out.length} 社區・${totalUnits} 筆`;
+
+      const list = document.getElementById("communityList");
+      list.innerHTML = "";
+
+      if (!out.length) {
+        list.innerHTML = `<div class="empty-state"><h3>沒有完全符合的社區</h3><p>建議放寬一項條件（例如改為「有任一公設即可」或放寬總價／距離）。</p><button type="button" class="btn btn-primary btn-sm" id="emptyResetBtn">清除全部條件</button></div>`;
+        document.getElementById("emptyResetBtn").addEventListener("click", resetAll);
+        document.getElementById("loadMoreWrap").hidden = true;
+        return;
+      }
+
+      const slice = out.slice(0, state.limit);
+      slice.forEach(({ c, units }) => {
+        const card = document.createElement("article");
+        card.className = "comm-card";
+
+        const stageBadge = c.stage === "presale"
+          ? `<span class="badge badge-presale">${c.stageLabel}</span>`
+          : `<span class="badge badge-existing">${c.stageLabel}</span>`;
+
+        const distBadges = [];
+        if (c.walkM != null && c.walkSource === "Google Maps 實測") {
+          distBadges.push(`<span class="badge badge-existing">步行 A7 約 ${c.walkMin} 分（${c.walkM.toLocaleString()}m・Google 實測）</span>`);
+        } else if (c.walkM != null) {
+          distBadges.push(`<span class="badge badge-neutral">步行 A7 約 ${c.walkMin} 分（${c.walkM.toLocaleString()}m）</span>`);
+        } else if (c.walkFlag) {
+          distBadges.push(`<span class="badge badge-warn">步行距離待重核（原座標異常）</span>`);
+        } else {
+          distBadges.push(`<span class="badge badge-neutral">步行距離待補座標</span>`);
+        }
+        if (c.walkUrl) {
+          distBadges.push(`<a class="src-link" href="${escAttr(c.walkUrl)}" target="_blank" rel="noopener noreferrer" style="align-self:center;margin-left:2px;">路線 ↗</a>`);
+        }
+        if (c.wqm != null && c.wqm <= 1000) distBadges.push(`<span class="badge badge-neutral">文青國中小約 ${c.wqm}m</span>`);
+        if (c.lsm != null && c.lsm <= 1000) distBadges.push(`<span class="badge badge-neutral">樂善國小約 ${c.lsm}m</span>`);
+
+        const facBadges = c.amenityTags.map(t =>
+          `<span class="badge ${state.amenities.includes(t) ? "badge-hit" : "badge-neutral"}">${AMENITY_MAP[t]}</span>`
+        );
+
+        const commKey = `comm:${c.id}`;
+        const subParts = [c.zone !== "待確認" ? `${c.zone}生活圈` : "生活圈待確認", c.address, c.info, c.age ? `屋齡 ${(String(c.age).match(/\d+/) ? c.age + " 年" : c.age)}` : ""].filter(Boolean);
+
+        const unitsHtml = units.length
+          ? `<div class="units-grid">${units.map(u => {
+              const uk = `unit:${u.id}`;
+              const priceStr = u.priceWan != null ? `${u.priceWan.toLocaleString()}<small> 萬</small>` : `<small>價格待核</small>`;
+              return `
+                <div class="unit-card">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <div class="unit-price">${priceStr}</div>
+                      <span class="badge badge-neutral">${u.source}</span>
+                    </div>
+                    <div class="unit-specs">${u.title}</div>
+                    <div class="unit-detail">${[u.layout, u.floor, u.area ? u.area + " 坪" : ""].filter(Boolean).join("・")}</div>
+                    <div class="unit-detail">${u.parkingText}${u.crawled ? `｜抓取：${u.crawled}` : ""}</div>
+                    ${u.excludeRes ? `<div class="unit-detail" style="color:var(--warn-ink);">※ 疑似非住宅或需排除純住宅比較，帶看前務必確認用途</div>` : ""}
+                  </div>
+                  <div class="unit-foot">
+                    ${u.url ? `<span class="link-actions"><a class="src-link" href="${escAttr(u.url)}" target="_blank" rel="noopener noreferrer">原刊登頁 ↗</a><button type="button" class="copy-mini-btn" data-copy-url="${escAttr(u.url)}">複製</button></span>` : `<span style="font-size:11.5px;color:var(--ink-muted);">編號 ${u.id}</span>`}
+                    <button type="button" class="fav-btn ${isFav(uk) ? "saved" : ""}" data-fav='${JSON.stringify({key: uk, label: `${c.name}｜${u.title}`, sub: `${u.priceWan ?? "價格待核"}萬・${u.layout}・${u.floor}`}).replace(/'/g, "&#39;")}'>
+                      ${isFav(uk) ? "✓ 已加入" : "＋ 詢問"}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}</div>`
+          : `<div class="meta-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span>尚無對應的公開在售樣本，可先加入詢問請泳畯協助查即時庫存。</span>
+              <button type="button" class="fav-btn ${isFav(commKey) ? "saved" : ""}" data-fav='${JSON.stringify({key: commKey, label: c.name, sub: `${c.stageLabel}・${c.address}`}).replace(/'/g, "&#39;")}'>
+                ${isFav(commKey) ? "✓ 已收藏社區" : "＋ 收藏社區"}
+              </button>
+            </div>`;
+
+        card.innerHTML = `
+          <div class="comm-head">
+            <div>
+              <h2 class="comm-title">${c.name}</h2>
+              <div class="comm-sub">${subParts.join("・")}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="badge ${c.isBaojia ? "badge-baojia" : "badge-dev"}">${c.devBrand}</span>
+              ${stageBadge}
+              ${c.sourceUrl ? `<a class="src-link" href="${escAttr(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">資料頁 ↗</a>` : ""}
+            </div>
+          </div>
+          <div class="badges">
+            ${distBadges.join("")}
+            ${facBadges.join("")}
+            ${!facBadges.length ? `<span class="badge badge-neutral">${c.rawFacilities.join("、") || "公設待補"}</span>` : ""}
+          </div>
+          ${c.walkNote || c.usePlan || c.commonArea ? `<div class="meta-note">${[c.walkNote, c.usePlan ? `用途：${c.usePlan}` : "", c.commonArea ? `公設比：${c.commonArea}` : "", c.floors ? `樓層：${c.floors}` : ""].filter(Boolean).join("｜")}</div>` : ""}
+          ${unitsHtml}
+        `;
+
+        card.querySelectorAll("[data-fav]").forEach(btn => {
+          btn.addEventListener("click", () => toggleFav(JSON.parse(btn.dataset.fav)));
+        });
+        card.querySelectorAll("[data-copy-url]").forEach(btn => {
+          btn.addEventListener("click", () => copyTextSafe(btn.dataset.copyUrl, "已複製原刊登頁網址，可貼到瀏覽器開啟"));
+        });
+        list.appendChild(card);
+      });
+
+      const lmWrap = document.getElementById("loadMoreWrap");
+      lmWrap.hidden = out.length <= state.limit;
+      if (!lmWrap.hidden) {
+        document.getElementById("loadMoreBtn").textContent = `顯示更多社區（還有 ${out.length - state.limit} 個）`;
+      }
+    }
+
+    function buildInquiryText() {
+      const lines = ["泳畯你好，我從 A7 篩選頁想了解以下社區／案子與確認最新狀態："];
+      state.favorites.forEach((f, i) => lines.push(`${i + 1}. ${f.label}（${f.sub}）`));
+      if (state.amenities.length) lines.push(`在意的公設：${state.amenities.map(a => AMENITY_MAP[a]).join("、")}`);
+      if (state.metroMaxM) lines.push(`希望走路距機捷 A7 站：${state.metroMaxM} 公尺內`);
+      if (state.priceMax < 4000) lines.push(`預算上限：約 ${state.priceMax.toLocaleString()} 萬內`);
+      if (state.baojiaMode === "exclude") lines.push("建商偏好：排除寶佳機構");
+      if (state.baojiaMode === "only") lines.push("建商偏好：只看寶佳機構");
+      if (state.devs.length) lines.push(`指定建商：${state.devs.join("、")}`);
+      return lines.join("\n");
+    }
+
+    function openFavModal() {
+      const body = document.getElementById("favModalBody");
+      if (!state.favorites.length) {
+        body.innerHTML = `<p style="color:var(--ink-secondary);margin:0;">尚未加入任何社區或案子。點擊卡片上的「＋ 詢問／收藏社區」，就能整理成一段文字直接傳給泳畯。</p>`;
+      } else {
+        body.innerHTML = state.favorites.map((f, i) => `
+          <div class="saved-item">
+            <div><strong>${f.label}</strong><div style="font-size:12px;color:var(--ink-secondary);">${f.sub}</div></div>
+            <button type="button" class="btn btn-ghost btn-sm" data-rm="${i}">移除</button>
+          </div>
+        `).join("") + `<textarea class="copy-box" id="inquiryText" readonly>${buildInquiryText()}</textarea>`;
+        body.querySelectorAll("[data-rm]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.favorites.splice(Number(btn.dataset.rm), 1);
+            try { localStorage.setItem("a7_v2_favs", JSON.stringify(state.favorites)); } catch (e) {}
+            renderFavCounts(); renderResults(); openFavModal();
+          });
+        });
+      }
+      document.getElementById("favModal").classList.add("open");
+    }
+
+    function resetAll() {
+      const favs = state.favorites;
+      Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      state.favorites = favs;
+      document.getElementById("searchInput").value = "";
+      render();
+      showToast("已清除全部條件");
+    }
+
+    function render() {
+      renderFilters();
+      renderActiveBar();
+      renderResults();
+      renderFavCounts();
+    }
+
+    document.querySelectorAll(".step-header").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".step-card");
+        const next = card.dataset.open !== "true";
+        card.dataset.open = String(next);
+        btn.setAttribute("aria-expanded", String(next));
+      });
+    });
+    document.querySelectorAll("[data-stage]").forEach(btn => {
+      btn.addEventListener("click", () => { state.stage = btn.dataset.stage; state.limit = 20; render(); });
+    });
+    document.querySelectorAll("[data-match-mode]").forEach(btn => {
+      btn.addEventListener("click", () => { state.amenityMode = btn.dataset.matchMode; state.limit = 20; render(); });
+    });
+    document.getElementById("searchInput").addEventListener("input", e => { state.query = e.target.value; state.limit = 20; render(); });
+    document.getElementById("priceRange").addEventListener("input", e => { state.priceMax = Number(e.target.value); state.limit = 20; render(); });
+    document.getElementById("loadMoreBtn").addEventListener("click", () => { state.limit += 30; renderResults(); });
+    document.getElementById("resetAllBtn").addEventListener("click", resetAll);
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(window.location.href); showToast("已複製連結"); }
+      catch (e) { showToast("請直接複製網址列分享"); }
+    });
+    document.getElementById("openFavBtn").addEventListener("click", openFavModal);
+    document.getElementById("mobileFavBtn").addEventListener("click", openFavModal);
+    document.getElementById("closeFavBtn").addEventListener("click", () => document.getElementById("favModal").classList.remove("open"));
+    document.getElementById("favModal").addEventListener("click", e => { if (e.target.id === "favModal") e.target.classList.remove("open"); });
+    document.getElementById("copyInquiryBtn").addEventListener("click", async () => {
+      if (!state.favorites.length) return showToast("請先加入想了解的案子");
+      try { await navigator.clipboard.writeText(buildInquiryText()); showToast("已複製詢問清單"); }
+      catch (e) { const b = document.getElementById("inquiryText"); if (b) { b.select(); document.execCommand("copy"); showToast("已複製"); } }
+    });
+
+
+    // Simple client-side passcode gate (prevents casual / unintended viewing)
+    (function setupGate() {
+      const EXPECTED_SHA256 = "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731";
+      const KEY = "a7_client_unlocked_v1";
+      const overlay = document.getElementById("gateOverlay");
+      const form = document.getElementById("gateForm");
+      const input = document.getElementById("gateInput");
+      const err = document.getElementById("gateError");
+
+      function unlock() {
+        overlay.classList.add("hidden");
+        document.body.classList.remove("locked");
+        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      }
+
+      try {
+        if (sessionStorage.getItem(KEY) === "1") {
+          unlock();
+          return;
+        }
+      } catch (e) {}
+
+      async function checkPin(val) {
+        const s = String(val || "").trim();
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+          return hex === EXPECTED_SHA256;
+        }
+        // Fallback for restricted non-HTTPS contexts
+        return btoa(s) === "ODg4OA==";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const ok = await checkPin(input.value);
+        if (ok) {
+          err.textContent = "";
+          unlock();
+        } else {
+          err.textContent = "密碼不正確，請再確認後輸入";
+          input.value = "";
+          input.focus();
+        }
+      });
+
+      setTimeout(() => { try { input.focus(); } catch (e) {} }, 120);
+    })();
+
+    render();
+  </script>
+</body>
+</html>
