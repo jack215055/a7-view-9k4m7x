@@ -874,22 +874,34 @@
     .fp-block-card {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 6px;
+      gap: 6px;
+      padding: 8px;
       border: 1px solid #d7e3dc;
-      border-radius: 8px;
+      border-radius: 10px;
       background: #fff;
       text-decoration: none;
-      color: var(--ink-secondary);
-      font-size: 11.5px;
-      text-align: center;
+      color: var(--ink);
     }
     .fp-block-card img {
       width: 100%;
-      max-height: 220px;
+      max-height: 240px;
       object-fit: contain;
-      border-radius: 5px;
+      border-radius: 6px;
       background: #f6f4ef;
+    }
+    .fp-block-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fp-block-meta span.orig {
+      color: #1f5c4b;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .rp-head {
       display: flex;
@@ -1686,9 +1698,16 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
             `;
             const fp = c.floorPlan;
             const blockMaps = fp?.blockMaps || [];
-            const fpImgsCount = (fp?.planImgs?.length || 0) + (fp?.layoutImgs?.length || 0);
-            const fpTopUrl = blockMaps[0] || fp?.planUrl || "";
-            const fpTopLabel = blockMaps.length ? "看棟戶配置大圖 ↗" : (fpImgsCount ? "社區相冊／全部圖資 ↗" : "查看社區規劃 ↗");
+            const planImgs = fp?.planImgs || [];
+            const layoutImgs = fp?.layoutImgs || [];
+            const visiblePlans = [
+              ...planImgs.slice(0, 4).map((src, i) => ({ src, label: i === 0 ? "全區／標準層平面圖" : `標準層／平面配置圖 ${i+1}` })),
+              ...blockMaps.map((src, i) => ({ src, label: `棟戶位置對照圖${blockMaps.length > 1 ? ` ${i+1}` : ""}` }))
+            ];
+            const extraPlanImgs = planImgs.slice(4);
+            const fpImgsCount = extraPlanImgs.length + layoutImgs.length;
+            const fpTopUrl = planImgs[0] || blockMaps[0] || fp?.planUrl || "";
+            const fpTopLabel = planImgs.length ? "看平面配置原圖 ↗" : (blockMaps.length ? "看棟戶配置大圖 ↗" : (fpImgsCount ? "社區相冊／全部圖資 ↗" : "查看社區規劃 ↗"));
             const fpHtml = fp ? `
               <div class="fp-panel">
                 <div class="fp-head">
@@ -1701,17 +1720,17 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
                     ${fp.unitTypes.map(t => `<div class="fp-row"><strong>${t.label}</strong>：<span>${t.netArea}</span>${t.note ? `<em>（${t.note}）</em>` : ""}</div>`).join("")}
                   </div>
                 ` : ""}
-                ${blockMaps.length ? `
+                ${visiblePlans.length ? `
                   <div class="fp-block-wrap">
-                    ${blockMaps.map((src, i) => `<a class="fp-block-card src-link" href="${escAttr(src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(src)}" loading="lazy" alt="${escAttr(c.name)} 棟戶配置圖 ${i+1}" /><span>棟戶配置圖${blockMaps.length > 1 ? ` ${i+1}` : ""}（點擊放大 ↗）</span></a>`).join("")}
+                    ${visiblePlans.map(p => `<a class="fp-block-card src-link" href="${escAttr(p.src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(p.src)}" loading="lazy" alt="${escAttr(c.name)} ${escAttr(p.label)}" /><div class="fp-block-meta"><span>${p.label}</span><span class="orig">原圖 ↗</span></div></a>`).join("")}
                   </div>
                 ` : ""}
                 ${fpImgsCount ? `
                   <details class="fp-gallery">
-                    <summary>展開查看各戶格局圖／平面圖（共 ${fpImgsCount} 張）</summary>
+                    <summary>展開查看各戶格局圖／其餘平面圖（共 ${fpImgsCount} 張）</summary>
                     <div class="fp-grid">
-                      ${(fp.planImgs || []).map((src, i) => `<a class="fp-thumb src-link" href="${escAttr(src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(src)}" loading="lazy" alt="${escAttr(c.name)} 平面圖 ${i+1}" /><span>平面圖 ${i+1} ↗</span></a>`).join("")}
-                      ${(fp.layoutImgs || []).map((src, i) => `<a class="fp-thumb src-link" href="${escAttr(src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(src)}" loading="lazy" alt="${escAttr(c.name)} 格局圖 ${i+1}" /><span>格局圖 ${i+1} ↗</span></a>`).join("")}
+                      ${extraPlanImgs.map((src, i) => `<a class="fp-thumb src-link" href="${escAttr(src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(src)}" loading="lazy" alt="${escAttr(c.name)} 平面圖 ${i+5}" /><span>平面圖 ${i+5} ↗</span></a>`).join("")}
+                      ${layoutImgs.map((src, i) => `<a class="fp-thumb src-link" href="${escAttr(src)}" target="_blank" rel="noopener noreferrer"><img src="${escAttr(src)}" loading="lazy" alt="${escAttr(c.name)} 格局圖 ${i+1}" /><span>格局圖 ${i+1} ↗</span></a>`).join("")}
                     </div>
                   </details>
                 ` : ""}
