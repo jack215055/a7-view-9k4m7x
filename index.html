@@ -271,6 +271,11 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .floor-custom-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+    .floor-custom-label { font-size: 12px; color: var(--muted, #5c6662); font-weight: 600; }
+    .floor-custom-input { width: 90px; min-height: 34px; padding: 4px 8px; border: 1px solid var(--border, #d8dfd9); border-radius: 10px; font-size: 13px; background: #fff; color: var(--text, #1d2622); }
+    .floor-custom-input:focus { outline: 2px solid var(--primary, #1f5c4b); border-color: transparent; }
+    .floor-custom-sep, .floor-custom-unit { font-size: 13px; color: var(--muted, #5c6662); }
     .chip {
       border: 1px solid var(--line-strong);
       background: var(--surface);
@@ -974,6 +979,14 @@
           <div class="filter-group">
             <div class="filter-label-row"><span class="filter-label">衛浴與樓層</span></div>
             <div class="chip-wrap" id="bathFloorChips"></div>
+            <div class="floor-custom-row">
+              <span class="floor-custom-label">自訂樓層</span>
+              <input type="number" class="floor-custom-input" id="floorMinInput" min="1" max="60" inputmode="numeric" placeholder="最低(如6)" aria-label="最低樓層" />
+              <span class="floor-custom-sep">～</span>
+              <input type="number" class="floor-custom-input" id="floorMaxInput" min="1" max="60" inputmode="numeric" placeholder="最高(不限)" aria-label="最高樓層" />
+              <span class="floor-custom-unit">樓</span>
+              <button type="button" class="chip" id="floorCustomClear" hidden>清除</button>
+            </div>
           </div>
           <div class="filter-group">
             <div class="filter-label-row"><span class="filter-label">社區法定用途</span></div>
@@ -1084,7 +1097,9 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       priceMax: 4000,
       rooms: [],
       needDoubleBath: false,
-      floor: "any", // any | low | mid | high | top
+      floorModes: [], // low | mid | high | top
+      floorMin: null,
+      floorMax: null,
       usages: ["residential", "mixed", "unknown"],
       baojiaMode: "all", // all | exclude | only
       devs: [],
@@ -1136,8 +1151,30 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (i === -1) arr.push(v); else arr.splice(i, 1);
     }
 
+    function getUnitFloorInfo(u) {
+      const tiers = new Set(Array.isArray(u.floorTypes) ? u.floorTypes : []);
+      if (u.floorTier) tiers.add(u.floorTier);
+      const raw = String(u.floor || "");
+      let num = null, total = null;
+      const m = raw.match(/(\d+)\s*(?:樓|F)?\s*\/\s*(?:共)?\s*(\d+)/i) || raw.match(/(\d+)\s*樓/);
+      if (m) {
+        num = Number(m[1]);
+        total = m[2] ? Number(m[2]) : null;
+        if (num <= 4) tiers.add("low");
+        else if (num >= 13 || (total && num >= Math.max(10, Math.ceil(total * 0.6)))) tiers.add("high");
+        else tiers.add("mid");
+        if (total && num === total) tiers.add("top");
+      } else {
+        if (raw.includes("低")) tiers.add("low");
+        if (raw.includes("中")) tiers.add("mid");
+        if (raw.includes("高")) tiers.add("high");
+        if (raw.includes("頂")) tiers.add("top");
+      }
+      return { num, total, tiers: [...tiers] };
+    }
+
     function hasUnitFilter() {
-      return state.priceMax < 4000 || state.rooms.length > 0 || state.needDoubleBath || state.floor !== "any";
+      return state.priceMax < 4000 || state.rooms.length > 0 || state.needDoubleBath || state.floorModes.length > 0 || state.floorMin != null || state.floorMax != null;
     }
 
     function getFiltered() {
@@ -1176,7 +1213,15 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
             if (!ok) return false;
           }
           if (state.needDoubleBath && (u.baths == null || u.baths < 2)) return false;
-          if (state.floor !== "any" && !(u.floorTypes || []).includes(state.floor)) return false;
+          if (state.floorMin != null || state.floorMax != null) {
+            const fi = getUnitFloorInfo(u);
+            if (fi.num == null) return false;
+            if (state.floorMin != null && fi.num < state.floorMin) return false;
+            if (state.floorMax != null && fi.num > state.floorMax) return false;
+          } else if (state.floorModes.length > 0) {
+            const fi = getUnitFloorInfo(u);
+            if (!state.floorModes.some(m => fi.tiers.includes(m))) return false;
+          }
           return true;
         });
 
@@ -1286,10 +1331,19 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         state.needDoubleBath = !state.needDoubleBath; state.limit = 20; render();
       }));
       [{v:"low",l:"低樓層"}, {v:"mid",l:"中樓層"}, {v:"high",l:"高樓層(13F+)"}, {v:"top",l:"頂樓"}].forEach(o => {
-        bfEl.appendChild(makeChip(o.l, state.floor === o.v, () => {
-          state.floor = state.floor === o.v ? "any" : o.v; state.limit = 20; render();
+        bfEl.appendChild(makeChip(o.l, state.floorModes.includes(o.v), () => {
+          state.floorMin = null;
+          state.floorMax = null;
+          toggle(state.floorModes, o.v);
+          state.limit = 20; render();
         }));
       });
+      const fMinEl = document.getElementById("floorMinInput");
+      const fMaxEl = document.getElementById("floorMaxInput");
+      const fClrEl = document.getElementById("floorCustomClear");
+      fMinEl.value = state.floorMin != null ? String(state.floorMin) : "";
+      fMaxEl.value = state.floorMax != null ? String(state.floorMax) : "";
+      fClrEl.hidden = state.floorMin == null && state.floorMax == null;
 
       const uEl = document.getElementById("usageChips");
       uEl.innerHTML = "";
@@ -1320,7 +1374,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       // Counters
       const c1 = state.amenities.length;
       const c2 = state.zones.length + (state.metroMaxM ? 1 : 0) + (state.nearSchool ? 1 : 0);
-      const c3 = (state.onlyListed ? 1 : 0) + (state.priceMax < 4000 ? 1 : 0) + state.rooms.length + (state.needDoubleBath ? 1 : 0) + (state.floor !== "any" ? 1 : 0);
+      const c3 = (state.onlyListed ? 1 : 0) + (state.priceMax < 4000 ? 1 : 0) + state.rooms.length + (state.needDoubleBath ? 1 : 0) + (state.floorMin != null || state.floorMax != null ? 1 : state.floorModes.length);
       const c4 = (state.baojiaMode !== "all" ? 1 : 0) + state.devs.length;
       for (const [id, n] of [["step1Count", c1], ["step2Count", c2], ["step3Count", c3], ["step4Count", c4]]) {
         const node = document.getElementById(id);
@@ -1341,7 +1395,17 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (state.priceMax < 4000) pills.push({ l: `${state.priceMax.toLocaleString()} 萬內`, rm: () => { state.priceMax = 4000; render(); } });
       state.rooms.forEach(r => pills.push({ l: r === 4 ? "4 房+" : `${r} 房`, rm: () => { state.rooms = state.rooms.filter(x => x !== r); render(); } }));
       if (state.needDoubleBath) pills.push({ l: "雙衛浴以上", rm: () => { state.needDoubleBath = false; render(); } });
-      if (state.floor !== "any") pills.push({ l: `樓層：${({low:"低樓層",mid:"中樓層",high:"高樓層",top:"頂樓"})[state.floor] || state.floor}`, rm: () => { state.floor = "any"; render(); } });
+      if (state.floorMin != null || state.floorMax != null) {
+        const lbl = state.floorMin != null && state.floorMax != null
+          ? `樓層：${state.floorMin}～${state.floorMax} 樓`
+          : state.floorMin != null
+            ? `樓層：${state.floorMin} 樓以上`
+            : `樓層：${state.floorMax} 樓以下`;
+        pills.push({ l: lbl, rm: () => { state.floorMin = null; state.floorMax = null; render(); } });
+      } else if (state.floorModes.length > 0) {
+        const fMap = {low:"低樓層",mid:"中樓層",high:"高樓層(13F+)",top:"頂樓"};
+        state.floorModes.forEach(m => pills.push({ l: `樓層：${fMap[m] || m}`, rm: () => { state.floorModes = state.floorModes.filter(x => x !== m); render(); } }));
+      }
       if (state.baojiaMode === "exclude") pills.push({ l: "排除寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
       if (state.baojiaMode === "only") pills.push({ l: "只看寶佳機構", rm: () => { state.baojiaMode = "all"; render(); } });
       state.devs.forEach(d => pills.push({ l: `建商：${d}`, rm: () => { state.devs = state.devs.filter(x => x !== d); render(); } }));
@@ -1663,6 +1727,23 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       si.addEventListener("input", e => { if (composing || e.isComposing) return; state.query = e.target.value; state.limit = 20; render(); });
     })();
     document.getElementById("priceRange").addEventListener("input", e => { state.priceMax = Number(e.target.value); state.limit = 20; render(); });
+    (() => {
+      const fMin = document.getElementById("floorMinInput");
+      const fMax = document.getElementById("floorMaxInput");
+      const applyCustomFloor = () => {
+        const vMin = fMin.value.trim() ? Math.max(1, parseInt(fMin.value, 10)) : null;
+        const vMax = fMax.value.trim() ? Math.max(1, parseInt(fMax.value, 10)) : null;
+        state.floorMin = Number.isFinite(vMin) ? vMin : null;
+        state.floorMax = Number.isFinite(vMax) ? vMax : null;
+        if (state.floorMin != null || state.floorMax != null) state.floorModes = [];
+        state.limit = 20; render();
+      };
+      fMin.addEventListener("input", applyCustomFloor);
+      fMax.addEventListener("input", applyCustomFloor);
+      document.getElementById("floorCustomClear").addEventListener("click", () => {
+        state.floorMin = null; state.floorMax = null; state.limit = 20; render();
+      });
+    })();
     document.getElementById("loadMoreBtn").addEventListener("click", () => { state.limit += 30; renderResults(); });
     document.getElementById("resetAllBtn").addEventListener("click", resetAll);
     document.getElementById("shareBtn").addEventListener("click", async () => {
