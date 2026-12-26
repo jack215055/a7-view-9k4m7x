@@ -1822,22 +1822,19 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
   </script>
 
   <script>
-    // Ensure external links always open even in embedded webviews (LINE / in-app browsers) that block target="_blank"
+    // Let normal browsers use native target="_blank" (never overwrite main tab).
+    // Only embedded webviews (LINE / FB / IG) that block target="_blank" fall back when needed.
     document.addEventListener("click", function (e) {
       const a = e.target && e.target.closest ? e.target.closest("a.src-link, a.rev-link") : null;
       if (!a) return;
       const href = a.getAttribute("href");
       if (!href || !/^https?:\/\//i.test(href)) return;
       const ua = navigator.userAgent || "";
-      const isEmbedded = /\b(Line|FBAN|FBAV|Instagram|MicroMessenger|wv|WebView|Electron)\b/i.test(ua);
-      if (isEmbedded) {
-        e.preventDefault();
-        window.location.href = href;
-        return;
-      }
+      const isEmbedded = /\b(Line|FBAN|FBAV|Instagram|MicroMessenger|wv|WebView)\b/i.test(ua);
+      if (!isEmbedded) return; // Native <a target="_blank" rel="noopener noreferrer"> opens a new tab cleanly
       e.preventDefault();
-      const win = window.open(href, "_blank", "noopener,noreferrer");
-      if (!win || win.closed || typeof win.closed === "undefined") {
+      const win = window.open(href, "_blank");
+      if (!win) {
         window.location.href = href;
       }
     });
