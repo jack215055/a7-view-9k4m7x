@@ -1033,6 +1033,75 @@
     #newOnly[aria-pressed=true], #newOnly:hover {background:var(--accent);color:white}
     @media(min-width:960px){#newOnly {float:right}.active-bar,.notice {clear:both}}
     @media(max-width:959px){#newOnly {display:block;width:100%;margin:1px 0 9px;min-height:38px}.results-top {margin-bottom:5px}.market-line b{font-size:15px}}
+    .results-top, .results-actions { flex-wrap:wrap }
+    #restoreBtn { margin:0 0 10px; color:var(--accent); min-height:38px }
+    .shortcuts { display:none }
+    .unit-card:focus { outline:3px solid var(--accent); outline-offset:2px }
+    .fav-btn { min-height:38px }
+    #compareDialog {
+      width:min(760px,96vw); max-width:none; padding:0; color:var(--ink); border:0;
+      border-radius:18px; background:var(--surface); box-shadow:var(--shadow-md);
+      max-height:88dvh; overflow:hidden;
+    }
+    #compareDialog[open] { display:flex; flex-direction:column }
+    #compareDialog::backdrop { background:rgba(20,34,31,.5) }
+    body:has(#compareDialog[open],#favModal.open) { overflow:hidden }
+    .compare-head { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:16px 18px 8px }
+    .compare-head h2 { margin:0; font-size:20px }
+    #compareSort { min-height:38px; max-width:48%; font-size:14px }
+    #compareDialog p { color:var(--ink-secondary); margin:0; font-size:13px; padding:0 18px 12px }
+    #compareRows { overflow:auto; overscroll-behavior:contain; border-top:1px solid var(--line) }
+    .compare-row { display:flex; align-items:center; padding:0 16px; border-bottom:1px solid var(--line); gap:12px }
+    .compare-row:focus-within, .compare-row:hover { background:#f3f8f6 }
+    .compare-row .fav-btn { flex:none; padding:5px 9px }
+    .compare-item {
+      flex:1; min-width:0; background:none; border:0; padding:14px 0; text-align:left;
+      cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px;
+    }
+    .compare-item strong { font-size:16px; overflow-wrap:anywhere }
+    .compare-item b { font-size:16px; color:var(--accent); font-variant-numeric:tabular-nums }
+    .compare-item span { grid-column:1/-1; font-size:13px; color:var(--ink-secondary); overflow-wrap:anywhere }
+    .compare-item em { color:var(--accent); font-weight:650; font-style:normal }
+    #compareDialog .modal-foot { justify-content:space-between }
+    #compareDialog .modal-foot .btn { min-height:42px }
+    @media(max-width:959px) {
+      #compareBtn { display:none }
+      .results-top { flex-wrap:nowrap }
+      .filters-open .results-top { flex-wrap:wrap }
+      .filters-open .results-actions { gap:6px }
+      .shortcuts { display:flex; gap:6px; margin-bottom:9px }
+      .filters-open .shortcuts { display:none }
+      .shortcuts button { font-size:13px; min-height:39px; padding:5px 8px; flex:1; border-radius:10px }
+      #newOnly { float:right; width:auto; margin:0 0 9px 6px; min-height:39px; padding:5px 10px }
+      .notice, #restoreBtn, .tools { clear:both }
+      #restoreBtn { display:block }
+      .filters-open #newOnly { float:none; margin-left:0; width:100% }
+      #compareDialog { width:100%; max-height:90dvh; margin:auto auto 0; border-radius:18px 18px 0 0 }
+      .compare-head { padding:13px 14px 8px }
+      #compareDialog p { padding:0 14px 10px }
+      .compare-row { padding:0 12px; gap:8px }
+      .compare-item { gap:3px 6px; padding:12px 0 }
+      .compare-item strong, .compare-item b { font-size:15px }
+      .compare-row .fav-btn { min-height:42px }
+      .modal-foot { flex-wrap:wrap; padding:10px 12px calc(10px + env(safe-area-inset-bottom)) }
+      .modal-foot .btn { padding:8px 10px }
+      .mobile-bar .btn { min-height:42px }
+      .toast { width:max-content; max-width:94vw; text-align:center }
+    }
+    @media(max-width:365px) {
+      .shortcuts button, #newOnly { font-size:12px; padding:5px 6px }
+      .compare-row .fav-btn { padding:4px 6px }
+      .compare-item strong, .compare-item b { font-size:14px }
+      .modal-foot .btn { font-size:12px }
+    }
+    .saved-item { gap:10px; overflow-wrap:anywhere }
+    .saved-item .btn, #closeFavBtn { flex:none; min-height:42px; min-width:42px }
+    .modal-foot button:disabled, #compareBtn:disabled { opacity:.55; cursor:default }
+    .modal-body summary { color:var(--accent); cursor:pointer; padding:8px 0 }
+    .modal-body p { margin:6px 0 0; color:var(--ink-secondary) }
+    .filter-group { scroll-margin-top:14px }
+    .compare-item .caution { color:var(--warn-ink) }
+    #compareDialog .compare-item:focus-visible { outline-offset:-2px }
   </style>
 </head>
 <body class="locked">
@@ -1268,6 +1337,7 @@
       <div class="results-top">
         <div class="results-summary" id="resultsSummary">載入中…</div>
         <div class="results-actions">
+          <button type="button" id="compareBtn" class="btn btn-sm btn-primary" aria-haspopup="dialog">快速比較</button>
           <select id="sortSelect" class="sort-select" aria-label="排序方式">
             <option value="default">物件、整層圖優先</option>
             <option value="budget">開價低到高</option>
@@ -1280,7 +1350,13 @@
           <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">清除全部條件</button>
         </div>
       </div>
+      <button type="button" class="btn btn-sm" id="restoreBtn" hidden>↶ 恢復原條件</button>
       <button type="button" id="newOnly" aria-pressed="false" hidden></button>
+      <div class="shortcuts" aria-label="常用篩選">
+        <button type="button" class="btn" data-jump="priceMin">總價</button>
+        <button type="button" class="btn" data-jump="mainPingMin">主建物</button>
+        <button type="button" class="btn" data-jump="roomChips">房數</button>
+      </div>
       <div class="tools">
         <button type="button" id="planFilter" aria-pressed="false"></button>
         <span>點圖放大，查看各戶隔間與梯廳</span>
@@ -1313,10 +1389,27 @@
     </div>
   </div>
 
+  <dialog id="compareDialog" aria-labelledby="compareTitle">
+    <div class="compare-head">
+      <h2 id="compareTitle">快速比較</h2>
+      <select id="compareSort" class="sort-select" aria-label="比較排序">
+        <option value="default">依目前順序</option>
+        <option value="price">總價低到高</option>
+        <option value="main">主建物大到小</option>
+        <option value="walk">步行近到遠</option>
+      </select>
+    </div>
+    <p id="compareNote"></p>
+    <div id="compareRows"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="compareClose">回到列表</button>
+      <button type="button" class="btn btn-primary" id="compareFav">詢問清單 (<span id="compareFavCount">0</span>)</button>
+    </div>
+  </dialog>
   <div class="modal-backdrop" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="favModalTitle">已加入詢問清單</h2>
+        <h2 id="favModalTitle">詢問清單</h2>
         <button type="button" class="btn btn-ghost btn-sm" id="closeFavBtn">✕</button>
       </div>
       <div class="modal-body" id="favModalBody"></div>
@@ -1395,7 +1488,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         if (saved) state.favorites = JSON.parse(saved).filter(f=>f && typeof f.key==="string").map(f=>{
           if (!f.key.startsWith("unit:")) return f;
           const u=listed.get(f.key.slice(5));
-          return u ? {...f,url:u.url,sub:`${u.priceWan}萬・${u.layout || "格局待確認"}・${u.floor || "樓層待確認"}`} :
+          return u ? {...f,url:u.url,sub:unitSummary(u)} :
             {...f,url:"",sub:"目前未收錄，請洽詢最新狀態"};
         });
       } catch (e) {}
@@ -1872,6 +1965,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       const n = state.favorites.length;
       document.getElementById("favCount").textContent = String(n);
       document.getElementById("mobileFavCount").textContent = String(n);
+      document.getElementById("compareFavCount").textContent = String(n);
     }
 
     const planned = COMMUNITIES.filter(c => c.floorPlan.floors.length);
@@ -1901,6 +1995,95 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         return groups;
     }
 
+    const compareDialog = document.getElementById("compareDialog");
+    const compareRows = document.getElementById("compareRows");
+    const compareSort = document.getElementById("compareSort");
+    const compareBtn = document.getElementById("compareBtn");
+    const restoreBtn = document.getElementById("restoreBtn");
+    const jumpResults = document.getElementById("jumpResults");
+
+    function unitSummary(u) {
+      return [u.priceWan != null ? u.priceWan+"萬" : "價格待核", u.layout, u.floor, u.mainPing ? "主建物 "+u.mainPing+" 坪" : ""].filter(Boolean).join("・");
+    }
+
+    function unitFavorite(c,u) {
+      return {key:"unit:"+u.id, url:u.url, label:c.name+"｜"+u.title,
+        sub:unitSummary(u)};
+    }
+
+    function showUnit(u,index) {
+      compareDialog.close();
+      setFilters(false);
+      if (index >= state.limit) {
+        state.limit = index + 1;
+        renderResults();
+      }
+      const item = Array.from(document.querySelectorAll(".unit-card")).find(el=>el.dataset.unit===u.id);
+      if (!item) return;
+      const card = item.closest(".comm-card");
+      if (item.closest('[data-pane="homes"]')?.hidden) card.querySelector('[data-tab="homes"]').click();
+      const detail = item.closest("details");
+      if (detail) detail.open = true;
+      item.focus({preventScroll:true});
+      item.scrollIntoView({block:"center",behavior:"instant"});
+    }
+
+    function renderComparison() {
+      const {out,totalUnits} = getFiltered();
+      const rows = [];
+      out.forEach(({c,units},index)=>{
+        for (const group of groupUnits(units).values()) {
+          const u = preferredListing(group);
+          rows.push({c,u,index,size:group.length});
+        }
+      });
+      if (compareSort.value==="price") rows.sort((a,b)=>(a.u.priceWan??Infinity)-(b.u.priceWan??Infinity));
+      if (compareSort.value==="main") rows.sort((a,b)=>(b.u.mainPing??0)-(a.u.mainPing??0));
+      if (compareSort.value==="walk") rows.sort((a,b)=>(a.c.walkM??Infinity)-(b.c.walkM??Infinity));
+      document.getElementById("compareNote").textContent = rows.length+" 組・"+totalUnits+" 筆。點選看詳情，同組未必是同一戶。";
+      compareRows.replaceChildren();
+      for (const {c,u,index,size} of rows) {
+        const row = document.createElement("div");
+        row.className = "compare-row";
+        const favorite = unitFavorite(c,u);
+        const saved = isFav(favorite.key);
+        const price = u.priceWan != null ? u.priceWan.toLocaleString()+" 萬" : "價格待核";
+        const walk = c.walkMin != null ? "步行 "+c.walkMin+" 分" : "步行待確認";
+        const area = u.mainPing ? "主建物 "+u.mainPing+" 坪" : "主建物待確認";
+        row.innerHTML = `<button type="button" class="compare-item">
+          <strong>${escAttr(c.name)} ›</strong><b>${price}</b>
+          <span>${escAttr([u.layout,u.floor].filter(Boolean).join(" · "))}${size>1 ? " · 同條件 "+size+" 筆" : ""}</span>
+          <span><em>${area}</em> · ${walk}</span>
+          ${u.parkingText?.includes("聯賣狀態待確認") ? '<span class="caution">聯賣狀態待確認</span>' : ""}
+        </button><button type="button" class="fav-btn" aria-label="加入詢問清單，${escAttr(c.name)} ${price} ${escAttr(u.floor)}"></button>`;
+        row.firstElementChild.onclick = ()=>showUnit(u,index);
+        const button = row.lastElementChild;
+        function mark(active) {
+          button.classList.toggle("saved",active);
+          button.setAttribute("aria-pressed",String(active));
+          button.textContent = active ? "✓ 已加入" : "＋ 詢問";
+        }
+        mark(saved);
+        button.onclick = ()=>{toggleFav(favorite);mark(isFav(favorite.key));};
+        compareRows.appendChild(row);
+      }
+      compareRows.scrollTop = 0;
+    }
+    compareBtn.onclick = ()=>{
+      renderComparison();
+      compareDialog.showModal();
+    };
+    compareSort.onchange = renderComparison;
+    document.getElementById("compareClose").onclick = ()=>compareDialog.close();
+    document.getElementById("compareFav").onclick = ()=>{compareDialog.close();openFavModal();};
+    compareDialog.onclose = ()=>{ if (!compareDialog.open) compareRows.replaceChildren(); };
+
+    function preferredListing(group) {
+      group.sort((a,b)=>Number(!!b.url)-Number(!!a.url) || Number(isNew(b))-Number(isNew(a)));
+      return group[0];
+    }
+
+
     function renderResults() {
       const compact=[mainPingLabel() ? "主建物 "+mainPingLabel() : "",state.priceMax ? state.priceMax.toLocaleString()+" 萬內" : "",state.rooms.length ? state.rooms.map(v=>v===4?"4+":v).join("、")+" 房" : "",state.needDoubleBath?"雙衛":"",state.includedParking?"含車位":"",state.baojiaMode==="exclude"?"排除寶佳":""].filter(Boolean);
       document.querySelector(".hero-sub").textContent=compact.join(" · ") || "查開價、比格局，挑出想看的房子。";
@@ -1908,7 +2091,8 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       const freshCount=out.reduce((n,r)=>n+r.units.filter(isNew).length,0);
       newOnly.hidden=!state.joint || (!freshCount && !state.newOnly);
       newOnly.setAttribute("aria-pressed",String(state.newOnly));
-      newOnly.textContent=state.newOnly?"顯示所有符合條件的物件":`只看本週新收錄的 ${freshCount} 筆 ›`;
+      newOnly.textContent=state.newOnly ? "不限日期" : `本週收錄 ${freshCount}`;
+      newOnly.setAttribute("aria-label",state.newOnly ? "顯示所有符合條件的物件" : `只看本週新收錄的 ${freshCount} 筆刊登`);
       const groupsCount=out.reduce((n,r)=>n+groupUnits(r.units).size,0);
       const count=out.filter(r=>!r.c.locationOnly).length;
       const byLocation=out.filter(r=>r.c.locationOnly).reduce((n,r)=>n+r.units.length,0);
@@ -1917,6 +2101,10 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         `符合 <span>${count}</span> 個社區・<span>${totalUnits}</span> 筆刊登`;
       document.getElementById("mobileSummary").textContent =
         state.joint ? `${groupsCount} 組` : `${count} 社區・${totalUnits} 筆`;
+
+      compareBtn.disabled = !totalUnits;
+      restoreBtn.hidden = sortSelect.value===initialSort && shareKeys.every(k=>JSON.stringify(initialFilters[k])===JSON.stringify(state[k]));
+      updateMobileActions();
 
       const list = document.getElementById("communityList");
       list.innerHTML = "";
@@ -1927,7 +2115,11 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         const badFloor = state.floorMin != null && state.floorMax != null && state.floorMin > state.floorMax;
         if (invalidMainPingRange()) list.querySelector("p").textContent = "主建物最低坪數高於最高坪數，請調整範圍。";
         else if (badPrice || badFloor) list.querySelector("p").textContent = badPrice ? "最低總價高於最高總價，請調整預算範圍。" : "最低樓層高於最高樓層，請調整樓層範圍。";
-        document.getElementById("emptyResetBtn").addEventListener("click", resetAll);
+        const emptyReset = document.getElementById("emptyResetBtn");
+        if (!restoreBtn.hidden) {
+          emptyReset.textContent = "恢復原條件";
+          emptyReset.onclick = restoreOriginal;
+        } else emptyReset.onclick = resetAll;
         document.getElementById("loadMoreWrap").hidden = true;
         return;
       }
@@ -1975,7 +2167,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
               const caption=escAttr([c.name,u.floor,u.layout].filter(Boolean).join(" · "));
               const priceStr = u.priceWan != null ? `${u.priceWan.toLocaleString()}<small> 萬</small>` : `<small>價格待核</small>`;
               return `
-                <div class="unit-card" data-ref="${escAttr(u.ref)}">
+                <div class="unit-card" tabindex="-1" data-unit="${escAttr(u.id)}" data-ref="${escAttr(u.ref)}">
                   ${media ? `<button type="button" class="cover" data-image="${escAttr(media.cover)}" data-title="${caption} · ${media.label}">
                     <img src="${escAttr(media.cover)}" loading="lazy" referrerpolicy="no-referrer" alt="${caption}" />
                     <span>${media.label} ＋</span>
@@ -1998,7 +2190,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
                   </div>` : ""}
                   <div class="unit-foot">
                     ${u.url ? `<span class="link-actions"><a class="src-link" href="${escAttr(u.url)}" target="_blank" rel="noopener noreferrer">看照片與資料 ↗</a><button type="button" class="copy-mini-btn" data-copy-url="${escAttr(u.url)}">複製</button></span>` : `<span class="unit-detail">詢問照片與最新狀態</span>`}
-                    <button type="button" class="fav-btn ${isFav(uk) ? "saved" : ""}" data-fav='${escAttr(JSON.stringify({key: uk, url:u.url, label: `${c.name}｜${u.title}`, sub: `${u.priceWan ?? "價格待核"}萬・${u.layout || "格局待確認"}・${u.floor || "樓層待確認"}`})).replace(/'/g, "&#39;")}'>
+                    <button type="button" class="fav-btn ${isFav(uk) ? "saved" : ""}" data-fav='${escAttr(JSON.stringify(unitFavorite(c,u))).replace(/'/g, "&#39;")}'>
                       ${isFav(uk) ? "✓ 已加入" : "＋ 詢問"}
                     </button>
                   </div>
@@ -2008,8 +2200,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         const groups=groupUnits(units);
         const unitsHtml = units.length
           ? `<div class="units-grid">${[...groups.values()].map(group=>{
-              group.sort((a,b)=>Number(!!b.url)-Number(!!a.url) || Number(isNew(b))-Number(isNew(a)));
-              const first=unitCard(group[0]);
+              const first=unitCard(preferredListing(group));
               return group.length===1 ? first : `<div class="same-terms">${first}<details>
                 <summary>另有 ${group.length-1} 筆同條件刊登，可能為同一戶</summary>
                 <div class="units-grid">${group.slice(1).map(unitCard).join("")}</div>
@@ -2281,15 +2472,16 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
 
     function openFavModal() {
       const body = document.getElementById("favModalBody");
+      document.getElementById("copyInquiryBtn").disabled = !state.favorites.length;
       if (!state.favorites.length) {
-        body.innerHTML = `<p style="color:var(--ink-secondary);margin:0;">尚未加入任何社區或案子。點擊卡片上的「＋ 詢問／收藏社區」，就能整理成一段文字直接傳給泳畯。</p>`;
+        body.innerHTML = `<p style="color:var(--ink-secondary);margin:0;">點物件旁的「＋ 詢問」即可加入清單。加入後可複製文字，貼到 LINE 詢問泳畯。</p>`;
       } else {
         body.innerHTML = state.favorites.map((f, i) => `
           <div class="saved-item">
             <div><strong>${escAttr(f.label)}</strong><div style="font-size:12px;color:var(--ink-secondary);">${escAttr(f.sub)}</div></div>
             <button type="button" class="btn btn-ghost btn-sm" data-rm="${i}">移除</button>
           </div>
-        `).join("") + `<textarea class="copy-box" id="inquiryText" readonly>${escAttr(buildInquiryText())}</textarea>`;
+        `).join("") + `<details><summary>預覽詢問文字</summary><textarea class="copy-box" aria-label="詢問文字" id="inquiryText" readonly>${escAttr(buildInquiryText())}</textarea></details><p>按「複製詢問文字」後，貼到 LINE 傳給泳畯。</p>`;
         body.querySelectorAll("[data-rm]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.favorites.splice(Number(btn.dataset.rm), 1);
@@ -2298,8 +2490,24 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
           });
         });
       }
-      document.getElementById("favModal").classList.add("open");
+      const modal = document.getElementById("favModal");
+      if (!modal.classList.contains("open")) {
+        modal.classList.add("open");
+        document.getElementById("closeFavBtn").focus({preventScroll:true});
+      }
     }
+
+    function restoreOriginal() {
+      Object.assign(state, JSON.parse(JSON.stringify(initialFilters)));
+      state.limit = 20;
+      window.__a7SortMode = sortSelect.value = initialSort;
+      document.getElementById("searchInput").value = state.query;
+      setFilters(false);
+      render();
+      document.getElementById("resultsAnchor").scrollIntoView({behavior:"instant"});
+      showToast("已恢復開啟連結時的條件");
+    }
+    restoreBtn.onclick = restoreOriginal;
 
     function resetAll() {
       const joint=state.joint;
@@ -2425,22 +2633,42 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
     };
     stage.onlostpointercapture = () => { drag=null; };
     const filterToggle=document.getElementById("filterToggle");
+    const jumpFilters = document.getElementById("jumpFilters");
+    function updateMobileActions() {
+      const open = document.body.classList.contains("filters-open");
+      jumpFilters.textContent = open && !restoreBtn.hidden ? "恢復原條件" : open ? "收合" : "篩選";
+      jumpResults.textContent = open ? "看結果" : compareBtn.disabled ? "回頂部" : "快速比較";
+    }
     function setFilters(open) {
       document.body.classList.toggle("filters-open",open);
       filterToggle.setAttribute("aria-expanded",String(open));
       filterToggle.textContent=open?"收合":"篩選";
+      updateMobileActions();
     }
     filterToggle.onclick=()=>setFilters(!document.body.classList.contains("filters-open"));
-    document.getElementById("jumpFilters").onclick=()=>{
+    document.querySelectorAll("[data-jump]").forEach(btn=>btn.onclick=()=>{
       setFilters(true);
-      document.querySelector(".catalog").scrollIntoView();
+      const group = document.getElementById(btn.dataset.jump).closest(".filter-group");
+      const header = group.closest(".step-card").querySelector(".step-header");
+      if (header.getAttribute("aria-expanded")==="false") header.click();
+      group.scrollIntoView({block:"start",behavior:"instant"});
+    });
+    jumpFilters.onclick=()=>{
+      if (document.body.classList.contains("filters-open") && !restoreBtn.hidden) return restoreOriginal();
+      filterToggle.click();
+      document.querySelector(".catalog").scrollIntoView({behavior:"instant"});
     };
-    document.getElementById("jumpResults").onclick=()=>{
+    jumpResults.onclick=()=>{
+      if (!document.body.classList.contains("filters-open")) {
+        if (!compareBtn.disabled) return compareBtn.click();
+        return window.scrollTo({top:0,behavior:"instant"});
+      }
       setFilters(false);
-      document.getElementById("resultsAnchor").scrollIntoView();
+      document.getElementById("resultsAnchor").scrollIntoView({behavior:"instant"});
     };
-    if (matchMedia("(max-width:959px)").matches) {
+    {
       document.querySelectorAll(".step-card").forEach(el=>{
+        if (matchMedia("(min-width:960px)").matches && el.querySelector("#step3Count")) return;
         el.dataset.open="false";
         el.querySelector(".step-header").setAttribute("aria-expanded","false");
       });
@@ -2484,11 +2712,16 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
     const sortSelect = document.getElementById("sortSelect");
     if ([...sortSelect.options].some(o=>o.value===params.get("sort"))) sortSelect.value=params.get("sort");
     window.__a7SortMode=sortSelect.value;
+    const initialSort = sortSelect.value;
+    const initialFilters = JSON.parse(JSON.stringify(Object.fromEntries(shareKeys.map(k=>[k,state[k]]))));
     sortSelect.onchange=()=>{window.__a7SortMode=sortSelect.value;renderResults();};
     document.getElementById("openFavBtn").addEventListener("click", openFavModal);
     document.getElementById("mobileFavBtn").addEventListener("click", openFavModal);
     document.getElementById("closeFavBtn").addEventListener("click", () => document.getElementById("favModal").classList.remove("open"));
     document.getElementById("favModal").addEventListener("click", e => { if (e.target.id === "favModal") e.target.classList.remove("open"); });
+    document.getElementById("favModal").addEventListener("keydown", e=>{
+      if (e.key==="Escape") document.getElementById("closeFavBtn").click();
+    });
     document.getElementById("copyInquiryBtn").addEventListener("click", async () => {
       if (!state.favorites.length) return showToast("請先加入想了解的案子");
       await copyTextSafe(buildInquiryText(), "已複製詢問清單");
