@@ -1116,7 +1116,7 @@
   <div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <form class="gate-card" id="gateForm" autocomplete="off">
       <div class="gate-badge">專屬分享・僅供受邀客戶檢視</div>
-      <h2 id="gateTitle">A7 商圈找屋篩選</h2>
+      <h2 id="gateTitle">A7 / A9 商圈找屋篩選</h2>
       <p>請輸入羅泳畯提供的通關密碼以進入頁面</p>
       <input
         type="password"
@@ -1963,7 +1963,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (state.needHalls) pills.push({l:"雙廳以上",rm:()=>{state.needHalls=false;render();}});
       state.amenities.forEach(a => pills.push({ l: `公設：${AMENITY_MAP[a]}`, rm: () => { state.amenities = state.amenities.filter(x => x !== a); render(); } }));
       state.zones.forEach(z => pills.push({ l: z, rm: () => { state.zones = state.zones.filter(x => x !== z); render(); } }));
-      if (state.metroMaxM) pills.push({ l: `走路距 A7 ${state.metroMaxM}m 內`, rm: () => { state.metroMaxM = null; render(); } });
+      if (state.metroMaxM) pills.push({ l: `走路距 ${state.area === "a9" ? "A9" : "A7"} ${state.metroMaxM}m 內`, rm: () => { state.metroMaxM = null; render(); } });
       if (state.nearSchool) pills.push({ l: state.nearSchool === "wq" ? "近文青國中小" : "近樂善國小", rm: () => { state.nearSchool = null; render(); } });
       if (state.onlyListed) pills.push({ l: "僅看有在售樣本", rm: () => { state.onlyListed = false; render(); } });
       if (state.priceMax != null) pills.push({ l: `${state.priceMax.toLocaleString()} 萬內`, rm: () => { state.priceMax = null; render(); } });
@@ -2315,7 +2315,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
             </div>
           </div>
           <div class="market-line">
-            <div><small>步行至 A7 站</small><b>${c.walkMin != null ? c.walkMin + " 分" : "待確認"}</b></div>
+            <div><small>步行至 ${stLabel} 站</small><b>${c.walkMin != null ? c.walkMin + " 分" : "待確認"}</b></div>
             <div><small>物件開價</small><b>${units.length ? Math.min(...units.map(u=>u.priceWan??Infinity)).toLocaleString()+" 萬"+(units.length>1?"起":"") : "暫無刊登"}</b></div>
             <div><small>成交中位數</small><b>${c.realPrice ? c.realPrice.median+" 萬/坪" : "待補"}</b></div>
           </div>
@@ -2549,7 +2549,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
     }
 
     function buildInquiryText() {
-      const lines = ["泳畯你好，我從 A7 篩選頁想了解以下社區／案子與確認最新狀態："];
+      const lines = ["泳畯你好，我從 A7/A9 篩選頁想了解以下社區／案子與確認最新狀態："];
       state.favorites.forEach((f, i) => lines.push(`${i + 1}. ${f.label}（${f.sub}）${f.url ? "\n"+f.url : ""}`));
       const filters = Array.from(document.querySelectorAll(".active-pill"),p=>p.firstChild.textContent.trim());
       if (filters.length) lines.push("希望條件：" + filters.join("、"));
