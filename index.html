@@ -1504,6 +1504,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       ageMax: null,
       needParking: false,
       noMechanical: false,
+      noOffice: false,
       needHalls: false,
       upperHalf: false,
       needBalcony: false,
@@ -1667,6 +1668,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
         if (state.baojiaMode === "exclude" && (c.isBaojia !== false || !c.developer || /寶佳|待確認/.test(c.developer + c.devBrand))) continue;
         if (state.baojiaMode === "only" && !c.isBaojia) continue;
         if (state.noMechanical && hasMechanicalParking(c)) continue;
+        if (state.noOffice && c.officeInfo) continue;
         if (state.devs.length && !state.devs.includes(c.devBrand)) continue;
 
         if (state.amenities.length) {
@@ -1890,7 +1892,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       bfEl.appendChild(makeChip("雙衛浴以上", state.needDoubleBath, () => {
         state.needDoubleBath = !state.needDoubleBath; state.limit = 20; render();
       }));
-      for (const [key,label] of [["needHalls","雙廳以上"],["needParking","有車位"],["noMechanical","排除含機械車位社區"],["needBalcony","有陽台坪數"],["includedParking","標明總價含車位"]]) {
+      for (const [key,label] of [["needHalls","雙廳以上"],["needParking","有車位"],["noMechanical","排除含機械車位社區"],["noOffice","排除含一般事務所社區"],["needBalcony","有陽台坪數"],["includedParking","標明總價含車位"]]) {
         bfEl.appendChild(makeChip(label, state[key], () => {
           state[key] = !state[key]; state.limit = 20; render();
         }));
@@ -1944,7 +1946,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       // Counters
       const c1 = state.amenities.length;
       const c2 = state.zones.length + (state.metroMaxM ? 1 : 0) + (state.nearSchool ? 1 : 0);
-      const c3 = Number(!!mainPingLabel()) + Number(state.upperHalf) + Number(state.needBalcony) + Number(state.includedParking) + Number(state.needHalls) + Number(state.needParking) + Number(state.noMechanical) + Number(state.priceMin != null) + Number(state.ageMax != null) + Number(state.usages.length !== 3) + (state.onlyListed ? 1 : 0) + (state.priceMax != null ? 1 : 0) + state.rooms.length + (state.needDoubleBath ? 1 : 0) + (state.floorMin != null || state.floorMax != null ? 1 : state.floorModes.length);
+      const c3 = Number(!!mainPingLabel()) + Number(state.upperHalf) + Number(state.needBalcony) + Number(state.includedParking) + Number(state.needHalls) + Number(state.needParking) + Number(state.noMechanical) + Number(state.noOffice) + Number(state.priceMin != null) + Number(state.ageMax != null) + Number(state.usages.length !== 3) + (state.onlyListed ? 1 : 0) + (state.priceMax != null ? 1 : 0) + state.rooms.length + (state.needDoubleBath ? 1 : 0) + (state.floorMin != null || state.floorMax != null ? 1 : state.floorModes.length);
       const c4 = (state.baojiaMode !== "all" ? 1 : 0) + state.devs.length;
       for (const [id, n] of [["step1Count", c1], ["step2Count", c2], ["step3Count", c3], ["step4Count", c4]]) {
         const node = document.getElementById(id);
@@ -1966,6 +1968,7 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       if (state.priceMin != null) pills.push({l:`${state.priceMin.toLocaleString()} 萬起`,rm:()=>{state.priceMin=null;render();}});
       if (state.needParking) pills.push({l:"有車位",rm:()=>{state.needParking=false;render();}});
       if (state.noMechanical) pills.push({l:"排除含機械車位社區",rm:()=>{state.noMechanical=false;render();}});
+      if (state.noOffice) pills.push({l:"排除含一般事務所社區",rm:()=>{state.noOffice=false;render();}});
       for (const [k,l] of [["upperHalf","整棟一半樓層以上"],["needBalcony","有陽台坪數"],["includedParking","標明總價含車位"]]) {
         if (state[k]) pills.push({l,rm:()=>{state[k]=false;render();}});
       }
