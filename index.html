@@ -2864,6 +2864,8 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
       const err = document.getElementById("gateError");
 
       async function unlock() {
+        input.blur();
+        input.value = "";
         await loadSharedListings();
         loadFavorites();
         overlay.classList.add("hidden");
@@ -2903,8 +2905,6 @@ const DEV_OPTIONS = [{"name":"富宇建設","count":7,"isBaojia":false},{"name":
           input.focus();
         }
       });
-
-      setTimeout(() => { try { input.focus(); } catch (e) {} }, 120);
     })();
 
 
